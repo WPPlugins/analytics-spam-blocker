@@ -26,6 +26,8 @@ function asb_activate() {
 	update_option('asb_domains', array('updated' => 0, 'domains' => array()));
 	update_option('asb_reports', array());
 	update_option('asb_error', false);
+	update_option('asb_hide_review', current_time('timestamp'));
+	update_option('asb_hide_register', current_time('timestamp'));
 
 	// Set up htaccess
 	if((!file_exists(ABSPATH.'.htaccess') AND is_writable(ABSPATH)) OR is_writable(ABSPATH.'.htaccess')) {
@@ -221,6 +223,41 @@ function asb_clean_htaccess($start, $end) {
 		unset($delete_old, $clean_content, $fp);
 	}
 	unset($file_content);
+}
+
+/*-------------------------------------------------------------
+ Name:      asb_notifications_dashboard
+ Purpose:   Tell user to register copy
+ Since:		2.1
+-------------------------------------------------------------*/
+function asb_notifications_dashboard() {
+	if(isset($_GET['hide']) AND $_GET['hide'] == 1) update_option('asb_hide_review', 1);
+	if(isset($_GET['hide']) AND $_GET['hide'] == 2) update_option('asb_hide_register', 1);
+
+	$review_banner = get_option('asb_hide_review');
+	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 2419200)) {
+		echo '<div class="updated" style="padding: 0; margin: 0;">';
+		echo '	<div class="ajdg_asb_notification">';
+		echo '		<div class="button_div"><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews?rate=5#postform">Rate Plugin</a></div>';
+		echo '		<div class="text">If you like <strong>Analytics Spam Blocker</strong> let the world know that you do. Thanks for your support!<br /><span>If you have questions, suggestions or something else that doesn\'t belong in a review, please <a href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/" target="_blank">get in touch</a>!</span></div>';
+		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=1"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
+		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
+		echo '	</div>';
+		echo '</div>';
+	}
+
+	$register_banner = get_option('asb_hide_review');
+	$is_reg = get_option('asb_subscription');
+	if($register_banner != 1 AND $register_banner < (current_time('timestamp') - 604800) AND $is_reg['status'] != 'reg') {
+		echo '<div class="updated" style="padding: 0; margin: 0;">';
+		echo '	<div class="ajdg_asb_notification">';
+		echo '		<div class="button_div"><a class="button" target="_blank" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
+		echo '		<div class="text">You\'ve been using <strong>Analytics Spam Blocker</strong> for a while but have not registered for updates!<br /><span>Registering your website will enable the plugin to get new domains daily and unlocks the reporting tool in your dashboard!</span></div>';
+		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=2"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
+		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
+		echo '	</div>';
+		echo '</div>';
+	}
 }
 
 /*-------------------------------------------------------------

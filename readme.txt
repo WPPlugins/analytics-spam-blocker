@@ -1,10 +1,10 @@
 === Analytics Spam Blocker ===
 Contributors: adegans, Luke Williamson
-Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam
+Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
 Donate link: http://www.arnan.me/donate/
 Requires at least: 4.0
 Tested up to: 4.7.2
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ For any website and/or business owner, having Google Analytics and similar servi
 
 > Help make Analytics Spam Blocker better! Easily report referral spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
-NOTE: Unsolicited offers, parnterships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
+NOTE: Unsolicited offers, partnerships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
 
 == Installation ==
 1. Upload the `analytics-spam-blocker` plugin folder to the `/wp-content/plugins/` directory
@@ -37,9 +37,11 @@ We've developed a unique reporting system where you can easily report suspicious
 = Who manages the blocklist updates? =
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by Arnan de Gans.
 
-NOTE: Unsolicited offers, parnterships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
-
 == Changelog ==
+
+= 2.1 =
+* [new] Review reminder
+* [new] Registration reminder
 
 = 2.0 =
 * [new] Easily report referral spam domains
@@ -52,15 +54,13 @@ NOTE: Unsolicited offers, parnterships, job offers, promotional emails or produc
 
 All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/products/analytics-spam-blocker/?utm_campaign=changelog&utm_medium=readme&utm_source=analytics-spam-blocker).
 
-NOTE: Unsolicited offers, parnterships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
+NOTE: Unsolicited offers, partnerships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
 
 == Upgrade Notice ==
 
-= 2.0 =
-* [new] Easily report referral spam domains
-* [new] Dashboard page in Tools menu
-* [new] Daily blocklist updates
-* [change] Restructured the whole plugin
+= 2.1 =
+* [new] Review reminder
+* [new] Registration reminder
 
 All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/products/analytics-spam-blocker/?utm_campaign=changelog&utm_medium=readme&utm_source=analytics-spam-blocker).
 
