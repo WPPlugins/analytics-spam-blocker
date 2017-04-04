@@ -231,8 +231,10 @@ function asb_clean_htaccess($start, $end) {
  Since:		2.1
 -------------------------------------------------------------*/
 function asb_notifications_dashboard() {
-	if(isset($_GET['hide']) AND $_GET['hide'] == 1) update_option('asb_hide_review', 1);
-	if(isset($_GET['hide']) AND $_GET['hide'] == 2) update_option('asb_hide_register', 1);
+	if(isset($_GET['hide'])) {
+		if($_GET['hide'] == 1) update_option('asb_hide_review', 1);
+		if($_GET['hide'] == 2) update_option('asb_hide_register', 1);
+	}
 
 	$review_banner = get_option('asb_hide_review');
 	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 2419200)) {
@@ -246,13 +248,13 @@ function asb_notifications_dashboard() {
 		echo '</div>';
 	}
 
-	$register_banner = get_option('asb_hide_review');
+	$register_banner = get_option('asb_hide_register');
 	$is_reg = get_option('asb_subscription');
-	if($register_banner != 1 AND $register_banner < (current_time('timestamp') - 604800) AND $is_reg['status'] != 'reg') {
+	if($register_banner != 1 AND $register_banner < (current_time('timestamp') - 259300) AND $is_reg['status'] != 'reg') {
 		echo '<div class="updated" style="padding: 0; margin: 0;">';
 		echo '	<div class="ajdg_asb_notification">';
 		echo '		<div class="button_div"><a class="button" target="_blank" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
-		echo '		<div class="text">You\'ve been using <strong>Analytics Spam Blocker</strong> for a while but have not registered for updates!<br /><span>Registering your website will enable the plugin to get new domains daily and unlocks the reporting tool in your dashboard!</span></div>';
+		echo '		<div class="text">You\'re using <strong>Analytics Spam Blocker</strong> but have not registered for updates!<br /><span>Registering your website will enable the plugin to get new domains daily and unlocks the reporting tool in your dashboard!</span></div>';
 		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=2"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
 		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
 		echo '	</div>';

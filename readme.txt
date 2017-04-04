@@ -4,7 +4,7 @@ Tags: analytics spam, analytics, spam, analytics block, block google spam, googl
 Donate link: http://www.arnan.me/donate/
 Requires at least: 4.0
 Tested up to: 4.7.2
-Stable tag: 2.1
+Stable tag: 2.1.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,9 @@ In a way, you do. By reporting new domains. However the system is mostly automat
 
 == Changelog ==
 
+= 2.1.1 =
+* [fix] Registration reminder shows up correctly
+
 = 2.1 =
 * [new] Review reminder
 * [new] Registration reminder
@@ -58,9 +61,8 @@ NOTE: Unsolicited offers, partnerships, job offers, promotional emails or produc
 
 == Upgrade Notice ==
 
-= 2.1 =
-* [new] Review reminder
-* [new] Registration reminder
+= 2.1.1 =
+* [fix] Registration reminder shows up correctly
 
 All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/products/analytics-spam-blocker/?utm_campaign=changelog&utm_medium=readme&utm_source=analytics-spam-blocker).
 
