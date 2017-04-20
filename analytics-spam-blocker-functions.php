@@ -227,7 +227,6 @@ function asb_clean_htaccess($start, $end) {
 
 /*-------------------------------------------------------------
  Name:      asb_notifications_dashboard
- Purpose:   Tell user to register copy
  Since:		2.1
 -------------------------------------------------------------*/
 function asb_notifications_dashboard() {

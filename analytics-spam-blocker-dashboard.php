@@ -57,7 +57,7 @@ $subscription = get_option('asb_subscription');
 							<?php if(is_array($error)) { ?>					
 								<div class="ongoing_large">
 									<?php echo $error['status'].' - '.$error['error']; ?><br /><br />
-									<?php _e('Any errors usually resolve themselves after about 24 hours! Contact support if they do not.', 'analytics-spam-blocker'); ?>
+									<?php _e('Any errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><?php _e('Contact support if they do not.', 'analytics-spam-blocker'); ?>
 								</div>
 			 				<?php }	?>
 		 				<?php }	?>
@@ -124,30 +124,28 @@ $subscription = get_option('asb_subscription');
 		<div id="postbox-container-3" class="postbox-container" style="width:40%;">
 			<div id="side-sortables" class="meta-box-sortables ui-sortable">
 						
-				<h3><?php _e('Appreciate the plugin?', 'analytics-spam-blocker'); ?></h3>
+				<h3><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h3>
 				<div class="postbox-ajdg">
 					<div class="inside">
-						<center><?php _e('Consider writing a review or making a donation if you like Analytics Spam Blocker. Also follow my Facebook page for updates about me and my plugins. Thank you!', 'analytics-spam-blocker'); ?><br /><br />
-						<a class="button-primary" href="https://paypal.me/arnandegans/5usd" target="_blank">Donate $5 via Paypal</a> <a class="button-secondary" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center><br />
+						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?><br />
+						<center><a class="button-primary" href="https://paypal.me/arnandegans/5usd" target="_blank">Donate $5 via Paypal</a><br /><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center><br />
+							<a href="http://www.arnan.me/?pk_campaign=analytics-spam-blocker&pk_kwd=settings" title="arnan.me - Nomadic in the Philippines"><img src="<?php echo plugins_url('/images/arnan-credits.jpg', __FILE__); ?>" alt="Arnan de Gans" align="center" class="ajdg-photo" width="100%" /></a></p>
 					</div>
 				</div>
-
-				<h3><?php _e('Analytics Spam Blocker is brought to you by', 'analytics-spam-blocker'); ?></h3>
+						
+				<h3><?php _e('Arnan de Gans News & Updates', 'analytics-spam-blocker'); ?></h3>
 				<div class="postbox-ajdg">
 					<div class="inside">
-						<p><img src="<?php echo plugins_url('/images/arnan-jungle.jpg', __FILE__); ?>" alt="Arnan de Gans" width="55" height="55" align="left" class="ajdg-photo" style="margin: 0 10px 0 0;" />
-						 <a href="http://www.arnan.me/?utm_campaign=homepage&utm_medium=info-page&utm_source=analytics-spam-blocker" title="Arnan de Gans">Arnan de Gans</a> (<a href="https://ajdg.solutions/?utm_campaign=homepage&utm_medium=info-page&utm_source=analytics-spam-blocker" title="Arnan de Gans">AJdG Solutions</a>) - <?php _e('I am a digital nomad in the Philippines. Click on my name to find out more about me and what I am doing. Thanks for your support and for using my plugins!', 'analytics-spam-blocker'); ?></p>
-						<?php 
-							wp_widget_rss_output('http://www.arnan.me/feed/', array(
-							'items' => 2, 
+						<?php wp_widget_rss_output(array(
+							'url' => array('http://www.arnan.me/feed/', 'http://ajdg.solutions/feed/'), 
+							'items' => 3, 
 							'show_summary' => 1, 
 							'show_author' => 0, 
 							'show_date' => 1)
-							);
-						?>
+						); ?>
 					</div>
 				</div>
-
+		
 			</div>	
 		</div>
 
