@@ -129,7 +129,21 @@ $subscription = get_option('asb_subscription');
 					<div class="inside">
 						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?><br />
 						<center><a class="button-primary" href="https://paypal.me/arnandegans/5usd" target="_blank">Donate $5 via Paypal</a><br /><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center><br />
-							<a href="http://www.arnan.me/?pk_campaign=analytics-spam-blocker&pk_kwd=settings" title="arnan.me - Nomadic in the Philippines"><img src="<?php echo plugins_url('/images/arnan-credits.jpg', __FILE__); ?>" alt="Arnan de Gans" align="center" class="ajdg-photo" width="100%" /></a></p>
+						<a href="http://www.arnan.me/?pk_campaign=analytics-spam-blocker&pk_kwd=settings" title="arnan.me - Nomadic in the Philippines"><img src="<?php echo plugins_url('/images/arnan-credits.jpg', __FILE__); ?>" alt="Arnan de Gans" align="center" class="ajdg-photo" width="100%" /></a></p>
+						<script>(function(d, s, id) {
+						  var js, fjs = d.getElementsByTagName(s)[0];
+						  if (d.getElementById(id)) return;
+						  js = d.createElement(s); js.id = id;
+						  js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5";
+						  fjs.parentNode.insertBefore(js, fjs);
+						}(document, 'script', 'facebook-jssdk'));</script>
+						<p><center><div class="fb-page" 
+							data-href="https://www.facebook.com/Arnandegans" 
+							data-width="350" 
+							data-adapt-container-width="true" 
+							data-hide-cover="false" 
+							data-show-facepile="false">
+						</div></center></p>
 					</div>
 				</div>
 						
