@@ -3,8 +3,8 @@ Contributors: adegans, Luke Williamson
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
 Donate link: http://www.arnan.me/donate/
 Requires at least: 4.0
-Tested up to: 4.7.2
-Stable tag: 2.3
+Tested up to: 4.8
+Stable tag: 2.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,13 @@ In a way, you do. By reporting new domains. However the system is mostly automat
 
 == Changelog ==
 
+= 2.4 =
+* [fix] Better field sanitizing to better deal with copy&paste behavior
+* [fix] Better domain filtering
+* [fix] Better email handling
+* [fix] No more endless linebreaks in the .htaccess file
+* [change] Dashboard tweaks
+
 = 2.3 =
 * [fix] Dashboard tweaks
 
@@ -67,8 +74,12 @@ NOTE: Unsolicited offers, partnerships, job offers, promotional emails or produc
 
 == Upgrade Notice ==
 
-= 2.1.1 =
-* [fix] Registration reminder shows up correctly
+= 2.4 =
+* [fix] Better field sanitizing to better deal with copy&paste behavior
+* [fix] Better domain filtering
+* [fix] Better email handling
+* [fix] No more endless linebreaks in the .htaccess file
+* [change] Dashboard tweaks
 
 All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/products/analytics-spam-blocker/?utm_campaign=changelog&utm_medium=readme&utm_source=analytics-spam-blocker).
 

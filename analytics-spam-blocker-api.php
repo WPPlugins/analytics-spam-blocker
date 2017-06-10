@@ -42,19 +42,27 @@ function asb_api_blocklist_update() {
 
 function asb_report_submit() {
 	if(wp_verify_nonce($_POST['asb_nonce_report'],'asb_nonce_report')) {
-		$report['name'] = sanitize_text_field($_POST['asb_report_username']);
-		$report['email'] = sanitize_email($_POST['asb_report_email']);
-		$report['votes'] = esc_attr($_POST['asb_report_votes']);
-		$report['domain'] = esc_url_raw(strtolower($_POST['asb_report_domain']));
-		
-		$report['domain'] = str_replace('http://', '', $report['domain']);
-		$report['domain'] = str_replace('https://', '', $report['domain']);
-		$report['domain'] = str_replace('//', '', $report['domain']);
-		$report['domain'] = str_replace('/', '', $report['domain']); // Maybe not required
-		$report['domain'] = str_replace('www.', '', $report['domain']); // Experiment?
+		$report['name'] = $report['email'] = $report['votes'] = $report['domain'] = '';
+		if(isset($_POST['asb_report_username'])) $report['name'] = $_POST['asb_report_username'];
+		if(isset($_POST['asb_report_email'])) $report['email'] = $_POST['asb_report_email'];
+		if(isset($_POST['asb_report_votes'])) $report['votes'] = $_POST['asb_report_votes'];
+		if(isset($_POST['asb_report_domain'])) $report['domain'] = $_POST['asb_report_domain'];
 
+		// Cleanup
+		$report['name'] = sanitize_text_field(trim($report['name'], "\t\n "));		
+		$report['email'] = sanitize_email(trim(strtolower($report['email'])));
+		$report['votes'] = esc_attr(trim($report['votes']));
+		$report['domain'] = esc_url_raw(trim(strtolower($report['domain']), "\t\n "));
+		$report['domain'] = parse_url($report['domain'])['host'];
+		$report['domain'] = rtrim($report['domain'], '%20'); // Experimental
+
+		// Process and response
 		if(strlen($report['name']) < 1 OR strlen($report['email']) < 1 OR strlen($report['domain']) < 1) {
-			asb_return('analytics-spam-blocker', 401);
+			asb_return('analytics-spam-blocker', 401); // Incomplete form
+		} else if(!preg_match("/^([-a-z0-9]{2,253})\.([a-z\.]{2,63})$/", $report['domain'])) {
+			asb_return('analytics-spam-blocker', 403); // Invalid domain
+		} else if(!preg_match("/^([a-z0-9_\.-]+)@([\da-z\.-]+)\.([a-z\.]{2,63})$/", $report['email'])) {
+			asb_return('analytics-spam-blocker', 404); // Invalid email
 		} else {
 			asb_api_response('report', false, $report);
 			asb_return('analytics-spam-blocker', 402);

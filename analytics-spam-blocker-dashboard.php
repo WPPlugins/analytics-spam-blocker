@@ -72,14 +72,14 @@ $subscription = get_option('asb_subscription');
 						<form name="report" id="post" method="post" action="tools.php?page=analytics-spam-blocker">
 							<?php wp_nonce_field('asb_nonce_report','asb_nonce_report'); ?>
 						
-							<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please report any domains you think that are referral spam domains via this form. If a domain gets reported enough times by different users it will be included in the main block list. You will not receive a confirmation or reply. This is an automated system and not a contact form. Abuse will void your subscription.', 'analytics-spam-blocker'); ?></p>
+							<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please report any domains you think that are referral spam domains via this form. If a domain gets reported enough times by different users it will be included in the main block list. This is an automated system and not a contact form. Abuse will void your subscription.', 'analytics-spam-blocker'); ?></p>
 						
-							<p><label for="asb_report_username"><strong><?php _e('Your name:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="1" name="asb_report_username" type="text" class="search-input" style="width:100%;" value="<?php echo $current_user->display_name;?>" autocomplete="off" /></label></p>
+							<p><label for="asb_report_username"><strong><?php _e('Your full name:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="1" name="asb_report_username" type="text" class="search-input" style="width:100%;" value="<?php echo $current_user->display_name;?>" autocomplete="off" /></label></p>
 							<p><label for="asb_report_email"><strong><?php _e('Your email address:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="2" name="asb_report_email" type="text" class="search-input" style="width:100%;" value="<?php echo $current_user->user_email;?>" autocomplete="off" /></label></p>
 							<p><label for="asb_report_votes"><strong><?php _e('How sure are you about the domain?', 'analytics-spam-blocker'); ?></strong><br /><table width="100%"><tbody>
 					       	<tr>
 						        <td width="25%">
-						        	<center><input type="radio" tabindex="3" name="asb_report_votes" value="0" checked="1" /><br /><?php _e("I don't like the domain", 'analytics-spam-blocker'); ?></center>
+						        	<center><input type="radio" tabindex="3" name="asb_report_votes" value="0" checked="1" /><br /><?php _e("I don't like it", 'analytics-spam-blocker'); ?></center>
 								</td>
 						        <td width="25%">
 						        	<center><input type="radio" tabindex="4" name="asb_report_votes" value="1" /><br /><?php _e('Not so sure', 'analytics-spam-blocker'); ?></center>
@@ -91,10 +91,10 @@ $subscription = get_option('asb_subscription');
 						        	<center><input type="radio" tabindex="6" name="asb_report_votes" value="3" /><br /><?php _e('Very sure', 'analytics-spam-blocker'); ?></center>
 								</td>
 							</tr></table></label></p>
-							<p><label for="asb_report_domain"><strong><?php _e('Referral domain:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="7" name="asb_report_domain" type="text" class="search-input" style="width:100%;" value="" autocomplete="off" /><br /><em><?php _e('(One domain at a time. Leave out http:// and www., Eg: example.com or abc.example.com)', 'analytics-spam-blocker'); ?></em></label></p>
+							<p><label for="asb_report_domain"><strong><?php _e('Referral domain:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="7" name="asb_report_domain" type="text" class="search-input" style="width:100%;" value="" autocomplete="off" /><br /><em><?php _e('(One domain at a time. Eg: example.com or abc.example.com)', 'analytics-spam-blocker'); ?></em></label></p>
 						
 							<p class="submit">
-								<input tabindex="4" type="submit" name="asb_report_submit" class="button-primary" value="<?php _e('Report Domain', 'analytics-spam-blocker'); ?>" /> <em><?php _e('Please be honest! False submissions will void your subscription!', 'analytics-spam-blocker'); ?></em>
+								<input tabindex="8" type="submit" name="asb_report_submit" class="button-primary" value="<?php _e('Report Domain', 'analytics-spam-blocker'); ?>" /> <em><?php _e('Please be honest! False submissions will void your subscription!', 'analytics-spam-blocker'); ?></em>
 							</p>
 							
 							<p><strong><?php _e('Note:', 'analytics-spam-blocker'); ?></strong> <?php _e('Reporting the same domain multiple times will have no effect, only the first report will be processed. Submitting domains multiple times will eventually get you banned permanently!', 'analytics-spam-blocker'); ?></p>

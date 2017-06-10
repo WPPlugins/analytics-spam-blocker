@@ -180,7 +180,7 @@ function asb_edit_htaccess($rules = false) {
 	
 	// Format downloaded rules if any
 	if($rules) {
-		$formatted[] = "\n# Analytics Spam Blocker - Start\n";
+		$formatted[] = "# Analytics Spam Blocker - Start\n";
 		foreach($rules as $rule) {
 			$formatted[] = "SetEnvIfNoCase Referer $rule spambot=yes\n";
 		}	
@@ -236,7 +236,7 @@ function asb_notifications_dashboard() {
 	}
 
 	$review_banner = get_option('asb_hide_review');
-	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 2419200)) {
+	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 1214600)) {
 		echo '<div class="updated" style="padding: 0; margin: 0;">';
 		echo '	<div class="ajdg_asb_notification">';
 		echo '		<div class="button_div"><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews?rate=5#postform">Rate Plugin</a></div>';
@@ -315,6 +315,14 @@ function asb_status($status) {
 		
 		case '402' :
 			echo '<div class="error"><p>'.__('Something went wrong reporting the domain. Please try again.', 'analytics-spam-blocker').'</p></div>';
+		break;
+		
+		case '403' :
+			echo '<div class="error"><p>'.__('The domain you are trying to report is not valid. Please try again.', 'analytics-spam-blocker').'</p></div>';
+		break;
+		
+		case '403' :
+			echo '<div class="error"><p>'.__('Please use your valid email address', 'analytics-spam-blocker').'</p></div>';
 		break;
 		
 		default :
