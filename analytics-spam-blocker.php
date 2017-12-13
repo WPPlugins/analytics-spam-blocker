@@ -2,7 +2,7 @@
 /*
 Plugin Name: Analytics Spam Blocker
 Description: This plugin blocks spam sites like semalt.com and buttons-for-website.com from reaching your website and affecting your Google Analytics statistics.
-Version: 2.4
+Version: 2.4.1
 Author: Arnan de Gans, Luke Williamson
 Author URI: http://www.arnan.me
 License: GPLv2
@@ -20,18 +20,21 @@ License: GPLv2
 defined('ABSPATH') or die("42");
 
 /*--- Load Files --------------------------------------------*/
-require_once(dirname(__FILE__).'/analytics-spam-blocker-functions.php');
-require_once(dirname(__FILE__).'/analytics-spam-blocker-api.php');
+$plugin_folder = plugin_dir_path(__FILE__);
+require_once($plugin_folder.'/analytics-spam-blocker-functions.php');
+require_once($plugin_folder.'/analytics-spam-blocker-api.php');
 /*-----------------------------------------------------------*/
 
 /*--- Core --------------------------------------------------*/
 register_activation_hook(__FILE__, 'asb_activate');
 register_deactivation_hook(__FILE__, 'asb_deactivate');
 add_action('asb_blocklist_update', 'asb_api_blocklist_update');
+load_plugin_textdomain('analytics-spam-blocker', false, basename($plugin_folder).'/language');
 /*-----------------------------------------------------------*/
 
 /*--- Back end ----------------------------------------------*/
 if(is_admin()) {
+	asb_check_config();
 	/*--- Dashboard ---------------------------------------------*/
 	add_action('admin_menu', 'asb_dashboard_menu');
 	add_action("admin_print_styles", 'asb_dashboard_styles');
@@ -49,6 +52,9 @@ if(is_admin()) {
 function asb_dashboard_menu() {
 	$asb_tools = '';
 	$asb_tools = add_management_page('Analytics Spam Blocker', 'Analytics Spam Blocker', 'manage_options', 'analytics-spam-blocker', 'asb_info');
+	
+	// Add help tabs
+	add_action('load-'.$asb_tools, 'asb_help_info');
 }
 
 /*-------------------------------------------------------------

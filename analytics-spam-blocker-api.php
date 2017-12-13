@@ -53,7 +53,8 @@ function asb_report_submit() {
 		$report['email'] = sanitize_email(trim(strtolower($report['email'])));
 		$report['votes'] = esc_attr(trim($report['votes']));
 		$report['domain'] = esc_url_raw(trim(strtolower($report['domain']), "\t\n "));
-		$report['domain'] = parse_url($report['domain'])['host'];
+		$report['domain'] = parse_url($report['domain']);
+		$report['domain'] = $report['domain']['host'];
 		$report['domain'] = rtrim($report['domain'], '%20'); // Experimental
 
 		// Process and response

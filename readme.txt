@@ -1,10 +1,10 @@
 === Analytics Spam Blocker ===
 Contributors: adegans, Luke Williamson
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
-Donate link: http://www.arnan.me/donate/
+Donate link: http://www.arnan.me/#donate
 Requires at least: 4.0
-Tested up to: 4.8
-Stable tag: 2.4
+Tested up to: 4.9
+Stable tag: 2.4.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,11 @@ We've developed a unique reporting system where you can easily report suspicious
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by Arnan de Gans.
 
 == Changelog ==
+
+= 2.4.1 =
+* [change] Re-arranged the dashboard
+* [change] Improved compatibility with WordPress
+* [change] Api updates
 
 = 2.4 =
 * [fix] Better field sanitizing to better deal with copy&paste behavior
@@ -74,14 +79,10 @@ NOTE: Unsolicited offers, partnerships, job offers, promotional emails or produc
 
 == Upgrade Notice ==
 
-= 2.4 =
-* [fix] Better field sanitizing to better deal with copy&paste behavior
-* [fix] Better domain filtering
-* [fix] Better email handling
-* [fix] No more endless linebreaks in the .htaccess file
-* [change] Dashboard tweaks
-
-All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/products/analytics-spam-blocker/?utm_campaign=changelog&utm_medium=readme&utm_source=analytics-spam-blocker).
+= 2.4.1 =
+* [change] Improved compatibility with WordPress
+* [change] Api updates
+* [change] Re-arranged the dashboard
 
 == Screenshots ==
 

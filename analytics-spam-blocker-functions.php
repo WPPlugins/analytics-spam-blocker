@@ -58,6 +58,8 @@ function asb_deactivate() {
 	delete_option('asb_domains');
 	delete_option('asb_reports');
 	delete_option('asb_error');
+	delete_option('asb_hide_review');
+	delete_option('asb_hide_register');
 
 	// Clean .htaccess
 	if(is_writable(ABSPATH.'.htaccess')) {
@@ -66,6 +68,21 @@ function asb_deactivate() {
 		// Not writable
 		wp_die(_e('Your .htaccess file is not writable!'));
 	}
+}
+
+/*-------------------------------------------------------------
+ Name:      asb_check_config
+ Purpose:   Verify or reset settings
+ Since:		2.5
+-------------------------------------------------------------*/
+function asb_check_config() {
+	$two_days = current_time('timestamp') + (2 * 86400);
+
+	$review = get_option('asb_hide_review');
+	if(!$review) update_option('asb_hide_review', $two_days);
+	
+	$register = get_option('asb_hide_register');
+	if(!$register) update_option('asb_hide_register', $two_days);
 }
 
 /*-------------------------------------------------------------
@@ -262,6 +279,33 @@ function asb_notifications_dashboard() {
 }
 
 /*-------------------------------------------------------------
+ Name:      asb_help_info
+ Purpose:   Help tab on all pages
+ Since:		2.5
+-------------------------------------------------------------*/
+function asb_help_info() {
+    $screen = get_current_screen();
+
+    $screen->add_help_tab(array(
+        'id' => 'asb_reports',
+        'title' => __('Why report spam'),
+        'content' => '<h4>Why report Referral Spam?</h4>'.
+        	'<p>We all want accurate and true analytics for our websites. With the growing trend of Analytics Referral Spam monitoring analytics can be a cumbersome and misleading affair. Analytics dashboards such as those from Google Analytics are increasingly irrelevant if you do not counter against spam domains showing up in your referrals. Your reports are important to combat referral spam!</p>'.
+        	'<h4>What happens to reported domains?</h4>'.
+        	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'.
+			'<p><strong>'.__('Need help?', 'analytics-spam-blocker').'</strong> <a href="https://ajdg.solutions/forums/" target="_blank">'.__('Forum', 'analytics-spam-blocker').'</a> & <a href="https://ajdg.solutions/contact/" target="_blank">'.__('Contact Form', 'analytics-spam-blocker').'</a>.</p>'
+		) 
+    );
+    $screen->add_help_tab(array(
+        'id' => 'asb_thanks',
+        'title' => 'Thank You',
+        'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
+        '<p><strong>Add me:</strong> <a href="https://www.facebook.com/arnandegans/" target="_blank">Facebook</a> <strong>Business:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions</a> <strong>Blog:</strong> <a href="http://www.arnan.me/" target="_blank">arnan.me</a></p>'
+		)
+    );
+}
+
+/*-------------------------------------------------------------
  Name:      asb_return
  Since:		2.0
 -------------------------------------------------------------*/
@@ -294,11 +338,11 @@ function asb_status($status) {
 
 	switch($status) {
 		case '200' :
-			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_notification"><div class="text">'.__('Website registered and update schedule set!', 'analytics-spam-blocker').'<br /><span>'.__('The blocklist will be updated every day in the background. If you notice referral spam domains in your analytics please report them!', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
+			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Website registered and update schedule set!', 'analytics-spam-blocker').'<br /><span>'.__('The blocklist will be updated every day in the background. If you notice referral spam domains in your analytics please report them!', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
 		break;
 
 		case '201' :
-			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_notification"><div class="text">'.__('Thank you for your report!', 'analytics-spam-blocker').'<br /><span>'.__('When the domain gets a few reports it will be included in the blocklist so others will benefit from your efforts.', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
+			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Thank you for your report!', 'analytics-spam-blocker').'<br /><span>'.__('When the domain gets a few reports it will be included in the blocklist so others will benefit from your efforts.', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
 		break;
 
 		case '400' :

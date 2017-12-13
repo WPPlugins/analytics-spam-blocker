@@ -1,6 +1,6 @@
-/* styles for advert statuses and stats */
+/* styles for statuses and stats */
 .ongoing_large { display: block; margin-bottom: 10px; margin-top: 10px; text-align: center; font-weight: bold; }
-.content_large { margin: 20px; font-size: 22px; }
+.content_large { margin: 10px; font-size: 20px; }
 
 /* Banner styles */
 .ajdg_asb_notification { margin:12px 0; position:relative; overflow:hidden; }
