@@ -118,7 +118,7 @@ $subscription = get_option('asb_subscription');
 
 						<strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong>
 						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-						<p><center><a class="button-primary" href="http://www.arnan.me/#donate" target="_blank">Make a donation via arnan.me</a></center></p>
+						<p><center><a class="button-primary" href="https://paypal.me/arnandegans/10usd" target="_blank"><?php _e('Donate $10 via Paypal', 'analytics-spam-blocker'); ?></a></center></p>
 						<p><center><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
 
 					</div>
@@ -127,20 +127,8 @@ $subscription = get_option('asb_subscription');
 				<h3><?php _e('Arnan de Gans News & Updates', 'analytics-spam-blocker'); ?></h3>
 				<div class="postbox-ajdg">
 					<div class="inside">
-						<script>(function(d, s, id) {
-						  var js, fjs = d.getElementsByTagName(s)[0];
-						  if (d.getElementById(id)) return;
-						  js = d.createElement(s); js.id = id;
-						  js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.5";
-						  fjs.parentNode.insertBefore(js, fjs);
-						}(document, 'script', 'facebook-jssdk'));</script>
-						<p><center><div class="fb-page" 
-							data-href="https://www.facebook.com/Arnandegans" 
-							data-width="350" 
-							data-adapt-container-width="true" 
-							data-hide-cover="false" 
-							data-show-facepile="false">
-						</div></center></p>
+						<p>Arnan de Gans is currently in the Philippines. Check out his website and see what's new!</p>
+						<p><center><a href="http://www.arnan.me" title="Visit Arnan's website"><img src="<?php echo plugins_url("/images/arnan.png", __FILE__); ?>" alt="Arnan.me website" width="336" /></a></center></p>
 						<?php wp_widget_rss_output(array(
 							'url' => array('http://ajdg.solutions/feed/'), 
 							'items' => 2, 
