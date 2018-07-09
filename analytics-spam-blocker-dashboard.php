@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016 Arnan de Gans. All Rights Reserved.
+*  Copyright 2018 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans and Luke Williamson
@@ -24,7 +24,7 @@ $subscription = get_option('asb_subscription');
 <div id="dashboard-widgets-wrap">
 	<div id="dashboard-widgets" class="metabox-holder">
 
-		<div id="postbox-container-1" class="postbox-container" style="width:60%;">
+		<div id="postbox-container-1" class="postbox-container">
 			<div id="normal-sortables" class="meta-box-sortables ui-sortable">
 
 				<h3><?php _e('Report domain', 'analytics-spam-blocker'); ?></h3>
@@ -83,7 +83,7 @@ $subscription = get_option('asb_subscription');
 			</div>
 		</div>
 
-		<div id="postbox-container-3" class="postbox-container" style="width:40%;">
+		<div id="postbox-container-3" class="postbox-container">
 			<div id="side-sortables" class="meta-box-sortables ui-sortable">
 						
 				<h3><?php _e('Your setup', 'analytics-spam-blocker'); ?></h3>
@@ -101,37 +101,36 @@ $subscription = get_option('asb_subscription');
 						<?php if($subscription['status'] == 'reg') { ?>
 							<div class="ongoing_large">
 							<?php if($last_check < (time() - 604800) AND $last_check != 0) { ?>					
-								<?php _e('It has been a week since the last update.', 'analytics-spam-blocker'); ?>
-								<a href="tools.php?page=analytics-spam-blocker&do=check" class="button"><?php _e('Force Update', 'analytics-spam-blocker'); ?></a>
-	
+								<p><?php _e('It has been a week since the last update.', 'analytics-spam-blocker'); ?> <a href="tools.php?page=analytics-spam-blocker&do=check"><?php _e('Force Update', 'analytics-spam-blocker'); ?> &raquo;</a></p>
 							<?php }	?>
+
 							<?php if(!wp_next_scheduled('asb_blocklist_update')) { ?>					
-								<?php _e('Updates are not scheduled.', 'analytics-spam-blocker'); ?>
-								<a href="tools.php?page=analytics-spam-blocker&do=schedule" class="button"><?php _e('Schedule Updates', 'analytics-spam-blocker'); ?></a>
+								<p><?php _e('Updates are not scheduled.', 'analytics-spam-blocker'); ?> <a href="tools.php?page=analytics-spam-blocker&do=schedule"><?php _e('Schedule Updates', 'analytics-spam-blocker'); ?> &raquo;</a></p>
 			 				<?php }	?>
+
 							<?php if(is_array($error)) { ?>					
 								<?php echo $error['status'].' - '.$error['error']; ?><br /><br />
 								<?php _e('Any errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><?php _e('Contact support if they do not.', 'analytics-spam-blocker'); ?>
 							<?php }	?>
 							</div>
 						<?php }	?>
-
-						<strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong>
-						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-						<p><center><a class="button-primary" href="https://paypal.me/arnandegans/10usd" target="_blank"><?php _e('Donate $10 via Paypal', 'analytics-spam-blocker'); ?></a></center></p>
-						<p><center><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
-
 					</div>
 				</div>
 
-				<h3><?php _e('Arnan de Gans News & Updates', 'analytics-spam-blocker'); ?></h3>
+				<h3><?php _e('Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h3>
 				<div class="postbox-ajdg">
 					<div class="inside">
+						<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
+						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
+						<p><center><a class="button-primary" href="https://paypal.me/arnandegans/10usd" target="_blank"><?php _e('Donate $10 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+
+						<p><strong><?php _e('News & Updates', 'analytics-spam-blocker'); ?></strong></p>
 						<p>Arnan de Gans is currently in the Philippines. Check out his website and see what's new!</p>
-						<p><center><a href="http://www.arnan.me" title="Visit Arnan's website"><img src="<?php echo plugins_url("/images/arnan.png", __FILE__); ?>" alt="Arnan.me website" width="336" /></a></center></p>
+						<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the AdRotate website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="AJdG Solutions website" /></a><a href="https://t.me/arnandegans" title="Arnan de Gans Telegram channel" target="_blank"><img src="<?php echo plugins_url("/images/buttons/3.png", __FILE__); ?>" alt="Telegram channel" /></a><a href="https://fb.me/adegans" title="Arnan de Gans on Facebook" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="Arnan de Gans on Facebook" /></a></center></p>
+
 						<?php wp_widget_rss_output(array(
 							'url' => array('http://ajdg.solutions/feed/'), 
-							'items' => 2, 
+							'items' => 4, 
 							'show_summary' => 0, 
 							'show_author' => 0, 
 							'show_date' => 1)

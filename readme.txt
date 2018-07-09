@@ -1,10 +1,10 @@
 === Analytics Spam Blocker ===
 Contributors: adegans, Luke Williamson
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
-Donate link: http://www.arnan.me/#donate
+Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.0
 Tested up to: 4.9
-Stable tag: 2.4.2
+Stable tag: 2.5
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,11 @@ We've developed a unique reporting system where you can easily report suspicious
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by Arnan de Gans.
 
 == Changelog ==
+
+= 2.5 =
+* [change] Compatibility update
+* [change] Updated dashboard
+* [change] More clear error displays if things go wrong
 
 = 2.4.2 =
 * [change] Compatibility update
