@@ -13,9 +13,7 @@ $blocklist_count = count($blocklist['domains']);
 $blocklist = ($blocklist_count == 0) ? 70 : $blocklist_count;
 
 $error = get_option('asb_error');
-
-$reported = get_option('asb_reports');
-$reports = (!$reported) ? 0 : count($reported);
+$stats = get_option('asb_stats');
 
 $next_check = wp_next_scheduled('asb_blocklist_update');
 $subscription = get_option('asb_subscription');
@@ -23,6 +21,23 @@ $subscription = get_option('asb_subscription');
 
 <div id="dashboard-widgets-wrap">
 	<div id="dashboard-widgets" class="metabox-holder">
+
+		<div id="normal-sortables" class="meta-box-sortables ui-sortable">
+			<h3><?php _e('Service Stats', 'analytics-spam-blocker'); ?></h3>
+			<div class="postbox-ajdg">
+				<div class="inside">
+					<table width="100%">
+						<tr>
+							<td width="20%"><div class="ongoing_large">Subscribers<br /><?php echo $stats['active_subscribers']; ?></div></td>
+							<td width="20%"><div class="ongoing_large">Active domains<br /><?php echo $stats['active_sites']; ?></div></td>
+							<td width="20%"><div class="ongoing_large">Domains Reported<br /><?php echo $stats['reported_sites']; ?></div></td>
+							<td width="20%"><div class="ongoing_large">Overall Reports<br /><?php echo $stats['reports_submitted']; ?></div></td>
+							<td><div class="ongoing_large">Your Reports<br /><?php echo $stats['reports_user']; ?></div></td>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div class="clear"></div>
 
 		<div id="postbox-container-1" class="postbox-container">
 			<div id="normal-sortables" class="meta-box-sortables ui-sortable">
@@ -41,7 +56,7 @@ $subscription = get_option('asb_subscription');
 							<p><label for="asb_report_votes"><strong><?php _e('How sure are you about the domain?', 'analytics-spam-blocker'); ?></strong><br /><table width="100%"><tbody>
 					       	<tr>
 						        <td width="25%">
-						        	<center><input type="radio" tabindex="3" name="asb_report_votes" value="1" checked="1" /><br /><?php _e("I don't like it", 'analytics-spam-blocker'); ?></center>
+						        	<center><input type="radio" tabindex="3" name="asb_report_votes" value="1" checked="1" /><br /><?php _e("I don't trust it", 'analytics-spam-blocker'); ?></center>
 								</td>
 						        <td width="25%">
 						        	<center><input type="radio" tabindex="4" name="asb_report_votes" value="2" /><br /><?php _e('Not so sure', 'analytics-spam-blocker'); ?></center>
@@ -50,23 +65,23 @@ $subscription = get_option('asb_subscription');
 						        	<center><input type="radio" tabindex="5" name="asb_report_votes" value="3" /><br /><?php _e('Fairly sure', 'analytics-spam-blocker'); ?></center>
 								</td>
 						        <td width="25%">
-						        	<center><input type="radio" tabindex="6" name="asb_report_votes" value="4" /><br /><?php _e('Very sure', 'analytics-spam-blocker'); ?></center>
+						        	<center><input type="radio" tabindex="6" name="asb_report_votes" value="4" /><br /><?php _e('Totally Spam', 'analytics-spam-blocker'); ?></center>
 								</td>
 							</tr></table></label></p>
 							<p><label for="asb_report_domain"><strong><?php _e('Referral domain:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="7" name="asb_report_domain" type="text" class="search-input" style="width:100%;" value="" autocomplete="off" /><br /><em><?php _e('(One domain at a time. Eg: example.com or abc.example.com)', 'analytics-spam-blocker'); ?></em></label></p>
 						
 							<p class="submit">
-								<input tabindex="8" type="submit" name="asb_report_submit" class="button-primary" value="<?php _e('Report Domain', 'analytics-spam-blocker'); ?>" /> <em><?php _e('Please be honest! False submissions will void your subscription!', 'analytics-spam-blocker'); ?></em>
+								<input tabindex="8" type="submit" name="asb_report_submit" class="button-primary" value="<?php _e('Report Domain', 'analytics-spam-blocker'); ?>" /> <em><?php _e('Please be honest! False reports will void your subscription!', 'analytics-spam-blocker'); ?></em>
 							</p>
 							
-							<p><strong><?php _e('Note:', 'analytics-spam-blocker'); ?></strong> <?php _e('Reporting the same domain multiple times will have no effect, only the first report will be processed. Submitting domains multiple times will eventually get you banned permanently!', 'analytics-spam-blocker'); ?></p>
+							<p><strong><?php _e('Note:', 'analytics-spam-blocker'); ?></strong> <?php _e('Reporting the same domain multiple times will have no effect, only the first report will be processed. Double reports will eventually get you banned permanently!', 'analytics-spam-blocker'); ?></p>
 						
 						</form>
 			
 					<?php } else { ?>
 						<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('When you activate your free subscription for updates you get access to automated blocklist updates and you can report domains to make the service better. You can spot these domains in your analytics tool.', 'analytics-spam-blocker'); ?></p>
 
-						<p><?php _e('A subscription is optional, the plugin includes a basic list of the most common domains which provides some basic protection. Unfortunately new domains appear every day. Click the button below to register and start receiving updated blocklists weekly. Your website data will not be sold or abused. Nor will it be used for anything else but to provide the Analytics Spam Blocker service.', 'analytics-spam-blocker'); ?></p>
+						<p><?php _e('A subscription is optional, the plugin includes a basic list of the most common domains which provides some basic protection. Unfortunately new domains appear every day. Click the button below to register and start receiving updated blocklists weekly. Your website data will not be sold. Nor will it be used for anything else but to provide the Analytics Spam Blocker service.', 'analytics-spam-blocker'); ?></p>
 
 						<form name="register" id="post" method="post" action="tools.php?page=analytics-spam-blocker">
 							<?php wp_nonce_field('asb_nonce_register','asb_nonce_register'); ?>
@@ -89,17 +104,13 @@ $subscription = get_option('asb_subscription');
 				<h3><?php _e('Your setup', 'analytics-spam-blocker'); ?></h3>
 				<div class="postbox-ajdg">
 					<div class="inside">
-						<strong><?php _e('Domains in blocklist', 'analytics-spam-blocker'); ?></strong>
+						<strong><?php _e('Domains in your blocklist', 'analytics-spam-blocker'); ?></strong>
 						<p><div class="content_large"><?php echo $blocklist; ?></div></p>
 
 						<strong><?php _e('Next blocklist update', 'analytics-spam-blocker'); ?></strong>
 						<p><div class="content_large"><?php echo (!$next_check) ? __('Website not registered!', 'analytics-spam-blocker') : get_date_from_gmt(gmdate('Y-m-d H:i:s', $next_check), get_option('date_format')." H:i"); ?></div></p>
 
-						<strong><?php _e('Domains reported by you', 'analytics-spam-blocker'); ?></strong>
-						<p><div class="content_large"><?php echo $reports; ?></div></p>
-
 						<?php if($subscription['status'] == 'reg') { ?>
-							<div class="ongoing_large">
 							<?php if($last_check < (time() - 604800) AND $last_check != 0) { ?>					
 								<p><?php _e('It has been a week since the last update.', 'analytics-spam-blocker'); ?> <a href="tools.php?page=analytics-spam-blocker&do=check"><?php _e('Force Update', 'analytics-spam-blocker'); ?> &raquo;</a></p>
 							<?php }	?>
@@ -109,10 +120,9 @@ $subscription = get_option('asb_subscription');
 			 				<?php }	?>
 
 							<?php if(is_array($error)) { ?>					
-								<?php echo $error['status'].' - '.$error['error']; ?><br /><br />
-								<?php _e('Any errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><?php _e('Contact support if they do not.', 'analytics-spam-blocker'); ?>
+								<div class="ongoing_large"><?php echo $error['status'].' - '.$error['error']; ?></div>
+								<?php _e('Most errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><?php _e('Contact support if they do not.', 'analytics-spam-blocker'); ?>
 							<?php }	?>
-							</div>
 						<?php }	?>
 					</div>
 				</div>
@@ -122,12 +132,11 @@ $subscription = get_option('asb_subscription');
 					<div class="inside">
 						<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
 						<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-						<p><center><a class="button-primary" href="https://paypal.me/arnandegans/10usd" target="_blank"><?php _e('Donate $10 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+						<p><center><a class="button-primary" href="https://paypal.me/arnandegans/5usd" target="_blank"><?php _e('Donate $5 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+
+						<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the Analytics Spam Blocker website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="Analytics Spam Blocker website" /></a><a href="https://www.facebook.com/ajdgsolutions" title="AJdG Solutions on Facebook" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="AJdG Solutions on Facebook" /></a></center></p>
 
 						<p><strong><?php _e('News & Updates', 'analytics-spam-blocker'); ?></strong></p>
-						<p>Arnan de Gans is currently in the Philippines. Check out his website and see what's new!</p>
-						<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the AdRotate website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="AJdG Solutions website" /></a><a href="https://t.me/arnandegans" title="Arnan de Gans Telegram channel" target="_blank"><img src="<?php echo plugins_url("/images/buttons/3.png", __FILE__); ?>" alt="Telegram channel" /></a><a href="https://fb.me/adegans" title="Arnan de Gans on Facebook" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="Arnan de Gans on Facebook" /></a></center></p>
-
 						<?php wp_widget_rss_output(array(
 							'url' => array('http://ajdg.solutions/feed/'), 
 							'items' => 4, 

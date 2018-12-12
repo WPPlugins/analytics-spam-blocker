@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT AND TRADEMARK NOTICE
-*  Copyright 2008-2015 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2018 Arnan de Gans. All Rights Reserved.
 *  ADROTATE is a trademark of Arnan de Gans.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
@@ -11,10 +11,15 @@
 
 /*-------------------------------------------------------------
  Name:      AJdG Solutions API Library
- Version:	1.0 (for Analytics Spam Blocker)
+ Version:	2.0 (for Analytics Spam Blocker)
 ---------------------------------------------------------------
  Changelog:
 ---------------------------------------------------------------
+ Dec/12/2018 - 2.0
+ * Better security
+ * Faster responses
+ * Stats sharing
+ 
  Oct/25/2016 - 1.0
  * Initial version
 -------------------------------------------------------------*/
@@ -97,7 +102,7 @@ function asb_api_response($request = '', $uninstall = false, $report = false) {
 		$do = '';
 	}
 	
-	$raw_response = wp_remote_get('https://ajdg.solutions/api/spam-blocker/1/?auth='.$auth.$do, $args);
+	$raw_response = wp_remote_get('https://ajdg.solutions/api/spam-blocker/?auth='.$auth.$do, $args);
 
 	if($uninstall) return;
 	
@@ -121,18 +126,20 @@ function asb_api_response($request = '', $uninstall = false, $report = false) {
 			$current = get_option('asb_domains');
 			$result['updated'] = (isset($response['updated'])) ? $response['updated'] : 0;
 			$result['domains'] = (isset($response['domains'])) ? $response['domains'] : $current['domains'];
+			$result['stats'] = (isset($response['stats'])) ? $response['stats'] : array('active_subscribers' => 'n/a', 'active_sites' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a');
 
 			// Maybe update htaccess
 			if($result['updated'] > $current['updated']) asb_edit_htaccess($result['domains']);
 
-			update_option('asb_domains', $result);
-			update_option('asb_error', false);
-			unset($response, $current, $result);
-	    } else if($result['status'] == "rep") { // Reported domain
-			$reports = get_option('asb_reports');
-			if(isset($response['id'])) $reports[] = $response['id'];
+			// Get stats
+			$stats = $result['stats'];
+			unset($result['stats']);
 
-			update_option('asb_reports', $reports);
+			update_option('asb_domains', $result);
+			update_option('asb_stats', $stats);
+			update_option('asb_error', false);
+			unset($response, $current, $result, $stats);
+	    } else if($result['status'] == "rep") { // Reported domain
 			update_option('asb_error', false);
 			unset($response, $reports);
 

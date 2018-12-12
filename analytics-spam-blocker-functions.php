@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016 Arnan de Gans. All Rights Reserved.
+*  Copyright 2018 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans and Luke Williamson
@@ -24,7 +24,7 @@ function asb_activate() {
 	// Defaults
 	update_option('asb_subscription', array('status' => 'not_registered'));
 	update_option('asb_domains', array('updated' => 0, 'domains' => array()));
-	update_option('asb_reports', array());
+	update_option('asb_stats', array('active_subscribers' => 'n/a', 'active_sites' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
 	update_option('asb_error', false);
 	update_option('asb_hide_review', current_time('timestamp'));
 	update_option('asb_hide_register', current_time('timestamp'));
@@ -56,7 +56,8 @@ function asb_deactivate() {
 	// Delete data
 	delete_option('asb_subscription');
 	delete_option('asb_domains');
-	delete_option('asb_reports');
+	delete_option('asb_reports'); // Obsolete
+	delete_option('asb_stats');
 	delete_option('asb_error');
 	delete_option('asb_hide_review');
 	delete_option('asb_hide_register');
@@ -342,7 +343,7 @@ function asb_status($status) {
 		break;
 
 		case '201' :
-			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Thank you for your report!', 'analytics-spam-blocker').'<br /><span>'.__('When the domain gets a few reports it will be included in the blocklist so others will benefit from your efforts.', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
+			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Thank you for your report!', 'analytics-spam-blocker').'<br /><span>'.__('When the domain gets a few reports it will be included in the blocklist so everyone will benefit from your efforts.', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
 		break;
 
 		case '400' :
