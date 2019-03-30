@@ -2,14 +2,14 @@
 /*
 Plugin Name: Analytics Spam Blocker
 Description: This plugin blocks spam sites like semalt.com and buttons-for-website.com from reaching your website and affecting your Google Analytics statistics.
-Version: 2.6
+Version: 2.7
 Author: Arnan de Gans, Luke Williamson
 Author URI: https://www.arnan.me
 License: GPLv2
 
 ---------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2018 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2019 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans and Luke Williamson

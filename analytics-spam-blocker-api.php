@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT AND TRADEMARK NOTICE
-*  Copyright 2016-2018 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2019 Arnan de Gans. All Rights Reserved.
 *  ADROTATE is a trademark of Arnan de Gans.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
@@ -102,7 +102,7 @@ function asb_api_response($request = '', $uninstall = false, $report = false) {
 		$do = '';
 	}
 	
-	$raw_response = wp_remote_get('https://ajdg.solutions/api/spam-blocker/?auth='.$auth.$do, $args);
+	$raw_response = wp_remote_get('https://ajdg.solutions/api/spam-blocker/2/?auth='.$auth.$do, $args);
 
 	if($uninstall) return;
 	
