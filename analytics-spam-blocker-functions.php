@@ -270,7 +270,7 @@ function asb_notifications_dashboard() {
 	if($register_banner != 1 AND $register_banner < (current_time('timestamp') - 259300) AND $is_reg['status'] != 'reg') {
 		echo '<div class="updated" style="padding: 0; margin: 0;">';
 		echo '	<div class="ajdg_asb_notification">';
-		echo '		<div class="button_div"><a class="button" target="_blank" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
+		echo '		<div class="button_div"><a class="button" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
 		echo '		<div class="text">You\'re using <strong>Analytics Spam Blocker</strong> but have not registered for updates!<br /><span>Registering your website will enable the plugin to get new domains daily and unlocks the reporting tool in your dashboard!</span></div>';
 		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=2"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
 		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
@@ -294,16 +294,26 @@ function asb_help_info() {
         	'<p>We all want accurate and true analytics for our websites. With the growing trend of Analytics Referral Spam monitoring analytics can be a cumbersome and misleading affair. Analytics dashboards such as those from Google Analytics are increasingly irrelevant if you do not counter against spam domains showing up in your referrals. Your reports are important to combat referral spam!</p>'.
         	'<h4>What happens to reported domains?</h4>'.
         	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'.
-			'<p><strong>'.__('Need help?', 'analytics-spam-blocker').'</strong> <a href="https://ajdg.solutions/forums/" target="_blank">'.__('Forum', 'analytics-spam-blocker').'</a> & <a href="https://ajdg.solutions/contact/" target="_blank">'.__('Contact Form', 'analytics-spam-blocker').'</a>.</p>'
-		) 
-    );
+			'<p><strong>'.__('Need help?', 'analytics-spam-blocker').'</strong> <a href="https://ajdg.solutions/forums/" target="_blank">'.__('Support Forum', 'analytics-spam-blocker').'</a> & <a href="https://ajdg.solutions/contact/" target="_blank">'.__('Contact Form', 'analytics-spam-blocker').'</a>.</p>'
+	));
     $screen->add_help_tab(array(
         'id' => 'asb_thanks',
         'title' => 'Thank You',
         'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
-        '<p><strong>Add me:</strong> <a href="https://www.facebook.com/arnandegans/" target="_blank">Facebook</a> <strong>Business:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions</a> <strong>Blog:</strong> <a href="http://www.arnan.me/" target="_blank">arnan.me</a></p>'
-		)
-    );
+        '<p><strong>Add me:</strong> <a href="https://www.facebook.com/adegans/" target="_blank">Facebook</a>, <a href="https://www.linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a> <strong>More Plugins:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions</a> <strong>Arnan\'s Site:</strong> <a href="https://www.arnan.me/" target="_blank">arnan.me</a></p>'
+	));
+}
+
+/*-------------------------------------------------------------
+ Name:      asb_action_links
+ Since:		2.7.1
+-------------------------------------------------------------*/
+function asb_action_links($links) {
+	$custom_actions = array();
+	$custom_actions['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/support/', 'Support');
+	$custom_actions['asb-arnan'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://www.arnan.me/', 'arnan.me');
+
+	return array_merge($custom_actions, $links);
 }
 
 /*-------------------------------------------------------------

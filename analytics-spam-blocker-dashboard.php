@@ -114,7 +114,7 @@ $subscription = get_option('asb_subscription');
 
 						<?php if(is_array($error)) { ?>					
 							<div class="ongoing_large"><?php echo $error['status'].' - '.$error['error']; ?></div>
-							<?php _e('Most errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><?php _e('Contact support if they do not.', 'analytics-spam-blocker'); ?>
+							<?php _e('Most errors usually resolve themselves after about 24 hours!', 'analytics-spam-blocker'); ?><br /><a class="button" href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/" target="_blank"><?php _e('Contact support if they do not', 'analytics-spam-blocker'); ?></a>
 						<?php }	?>
 					<?php }	?>
 				</div>

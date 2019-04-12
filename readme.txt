@@ -4,7 +4,7 @@ Tags: analytics spam, analytics, spam, analytics block, block google spam, googl
 Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.0
 Tested up to: 5.1
-Stable tag: 2.7
+Stable tag: 2.7.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,6 +36,9 @@ We've developed a unique reporting system where you can easily report suspicious
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by Arnan de Gans.
 
 == Changelog ==
+
+= 2.7.1 =
+* [fix] Communication error with the server for some people
 
 = 2.7 =
 * [change] Updated dashboard
@@ -96,8 +99,7 @@ NOTE: Unsolicited offers, partnerships, job offers, promotional emails or produc
 
 == Upgrade Notice ==
 
-* [change] Updated dashboard
-* [change] Various tweaks and improvements
+Communication error with the server for some people.
 
 == Screenshots ==
 
