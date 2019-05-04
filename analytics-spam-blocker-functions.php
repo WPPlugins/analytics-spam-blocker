@@ -99,7 +99,7 @@ function asb_schedule_updates() {
  Since:		2.0
 -------------------------------------------------------------*/
 function asb_rules() {
-	$rules[] = "\n# Analytics Spam Blocker - Start\n";
+	$rules[] = "\n\n# Analytics Spam Blocker - Start\n";
 	$rules[] = "SetEnvIfNoCase Referer semalt.com spambot=yes\n";
 	$rules[] = "SetEnvIfNoCase Referer darodar.com spambot=yes\n";
 	$rules[] = "SetEnvIfNoCase Referer buttons-for-website.com spambot=yes\n";	
@@ -174,7 +174,7 @@ function asb_rules() {
 	$rules[] = "Order allow,deny\n";
 	$rules[] = "Allow from all\n";
 	$rules[] = "Deny from env=spambot\n";
-	$rules[] = "# Analytics Spam Blocker - End";
+	$rules[] = "# Analytics Spam Blocker - End\n";
 	
 	return $rules;
 }
@@ -198,17 +198,17 @@ function asb_edit_htaccess($rules = false) {
 	
 	// Format downloaded rules if any
 	if($rules) {
-		$formatted[] = "# Analytics Spam Blocker - Start\n";
+		$formatted[] = "\n\n# Analytics Spam Blocker - Start\n";
 		foreach($rules as $rule) {
 			$formatted[] = "SetEnvIfNoCase Referer $rule spambot=yes\n";
 		}	
 		$formatted[] = "Order allow,deny\n";
 		$formatted[] = "Allow from all\n";
 		$formatted[] = "Deny from env=spambot\n";
-		$formatted[] = "# Analytics Spam Blocker - End";
+		$formatted[] = "# Analytics Spam Blocker - End\n";
 	}
 
-	$new_rules = (!is_array($formatted)) ? asb_rules() : $formatted;
+	$new_rules = (!is_array($formatted)) ? asb_rules() : $formatted; // Use original rules if there is nothing else.
 	$lines = array_merge($file_content, $new_rules);
 	unset($file_content, $new_rules);
 	
@@ -231,8 +231,10 @@ function asb_clean_htaccess($start, $end) {
 	$ending_position = strpos($file_content, $end);
 
 	if($beginning_position !== false AND $ending_position !== false) {
-		$delete_old = substr($file_content, $beginning_position, ($ending_position + strlen($end)) - $beginning_position);
-		$clean_content = str_replace($delete_old, '', $file_content);
+		$delete_old = substr($file_content, $beginning_position, ($ending_position + strlen($end)) - $beginning_position); // Determine what to delete
+
+		$clean_content = str_replace($delete_old, '', $file_content); // Remove current/old rules
+		$clean_content = trim($clean_content, " \t\n\r"); // Remove stray crap at the end of the file
 		
 		$fp = fopen(ABSPATH.'.htaccess', 'w');
 		fwrite($fp, $clean_content);

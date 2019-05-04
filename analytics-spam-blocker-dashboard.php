@@ -21,20 +21,7 @@ $subscription = get_option('asb_subscription');
 
 <div id="dashboard-widgets-wrap">
 	<div id="dashboard-widgets" class="metabox-holder">
-		<div id="left-column" class="postbox-container">
-
-			<div class="ajdg-postbox">
-				<h2 class="ajdg-postbox-title"><?php _e('Service Stats', 'analytics-spam-blocker'); ?></h2>
-				<div id="stats" class="ajdg-postbox-content">
-					<table width="100%">
-						<tr>
-							<td width="25%"><div class="ongoing_large">Subscribers<br /><?php echo $stats['active_subscribers']; ?></div></td>
-							<td width="25%"><div class="ongoing_large">Blocked Domains<br /><?php echo $stats['active_sites']; ?></div></td>
-							<td width="25%"><div class="ongoing_large">Reported Domains<br /><?php echo $stats['reported_sites']; ?></div></td>
-							<td><div class="ongoing_large">All Reports<br /><?php echo $stats['reports_submitted']; ?></div></td>
-					</table>
-				</div>
-			</div>
+		<div id="left-column" class="ajdg-postbox-container">
 
 			<div class="ajdg-postbox">
 				<h2 class="ajdg-postbox-title"><?php _e('Report a Domain', 'analytics-spam-blocker'); ?></h2>
@@ -88,8 +75,29 @@ $subscription = get_option('asb_subscription');
 				</div>
 			</div>
 
+			<div class="ajdg-postbox">
+				<h2 class="ajdg-postbox-title"><?php _e('Join the Facebook Group', 'analytics-spam-blocker'); ?></h2>
+				<div id="stats" class="ajdg-postbox-content">
+					<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.3&appId=819007458455318"></script>
+					<p><center><div class="fb-group" data-href="https://www.facebook.com/groups/ajdg.wordpress.help/" data-width="500" data-show-social-context="false" data-show-metadata="true"></div></center></p>
+				</div>
+			</div>
+
 		</div>
-		<div id="right-column" class="postbox-container">
+		<div id="right-column" class="ajdg-postbox-container">
+
+			<div class="ajdg-postbox">
+				<h2 class="ajdg-postbox-title"><?php _e('Service Stats', 'analytics-spam-blocker'); ?></h2>
+				<div id="stats" class="ajdg-postbox-content">
+					<table width="100%">
+						<tr>
+							<td width="25%"><div class="ongoing_large">Subscribers<br /><?php echo $stats['active_subscribers']; ?></div></td>
+							<td width="25%"><div class="ongoing_large">Blocked Domains<br /><?php echo $stats['active_sites']; ?></div></td>
+							<td width="25%"><div class="ongoing_large">Reported Domains<br /><?php echo $stats['reported_sites']; ?></div></td>
+							<td><div class="ongoing_large">All Reports<br /><?php echo $stats['reports_submitted']; ?></div></td>
+					</table>
+				</div>
+			</div>
 
 			<div class="ajdg-postbox">
 				<h2 class="ajdg-postbox-title"><?php _e('Your Setup', 'analytics-spam-blocker'); ?></h2>
@@ -125,7 +133,7 @@ $subscription = get_option('asb_subscription');
 				<div id="support-news" class="ajdg-postbox-content">
 					<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
 					<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-					<p><center><a class="button-primary" href="https://paypal.me/arnandegans/5usd" target="_blank"><?php _e('Donate $5 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+					<p><center><a class="button-primary" href="https://paypal.me/arnandegans/5EUR" target="_blank"><?php _e('Donate &euro;5 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
 
 					<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the Analytics Spam Blocker website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="Analytics Spam Blocker website" /></a><a href="https://www.facebook.com/ajdgsolutions" title="AJdG Solutions on Facebook" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="AJdG Solutions on Facebook" /></a></center></p>
 
@@ -133,7 +141,7 @@ $subscription = get_option('asb_subscription');
 					<?php wp_widget_rss_output(array(
 						'url' => array('http://ajdg.solutions/feed/'), 
 						'items' => 4, 
-						'show_summary' => 0, 
+						'show_summary' => 1, 
 						'show_author' => 0, 
 						'show_date' => 1)
 					); ?>
