@@ -133,7 +133,7 @@ $subscription = get_option('asb_subscription');
 				<div id="support-news" class="ajdg-postbox-content">
 					<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
 					<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-					<p><center><a class="button-primary" href="https://paypal.me/arnandegans/5EUR" target="_blank"><?php _e('Donate &euro;5 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+					<p><center><a class="button-primary" href="https://paypal.me/arnandegans/10EUR" target="_blank"><?php _e('Donate &euro;10 via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
 
 					<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the Analytics Spam Blocker website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="Analytics Spam Blocker website" /></a><a href="https://www.facebook.com/ajdgsolutions" title="AJdG Solutions on Facebook" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="AJdG Solutions on Facebook" /></a></center></p>
 

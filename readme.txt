@@ -1,10 +1,10 @@
 === Analytics Spam Blocker ===
-Contributors: adegans, Luke Williamson
+Contributors: adegans
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
 Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.0
-Tested up to: 5.2
-Stable tag: 2.8
+Tested up to: 5.2.1
+Stable tag: 2.8.1
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ For any website or business owner, having Google Analytics and similar services 
 
 == Installation ==
 1. Navigate to Plugins > Add New in your dashboard.
-2. Search for 'Analytics Spam Blocker' in the plugin database and click instal.
+2. Search for 'Analytics Spam Blocker' in the plugin database and click install.
 3. Activate the plugin when done.
 4. Navigate to Tools > Analytics Spam Blocker in your dashboard for settings and API access.
 
@@ -37,74 +37,72 @@ In a way, you do. By reporting new domains. However the system is mostly automat
 
 == Changelog ==
 
-= 2.8 =
+= 2.8.1 - 16 June, 2019=
+* [change] Updated dashboard
+* [fix] Wrong url in plugin links
+
+= 2.8 - 4 May, 2019=
 * [fix] Server communication not working for some people
 * [fix] Registration process more reliable
 * [change] Updated dashboard
 
-= 2.7.1 =
+= 2.7.1 - 12 April, 2019 =
 * [fix] Communication error with the server for some people
 
-= 2.7 =
+= 2.7 - 30 March, 2019 =
 * [change] Updated dashboard
 * [change] Various tweaks and improvements
 
-= 2.6 =
+= 2.6 - 11 December, 2018 =
 * [change] WordPress 5.0 update
 * [change] Insights in API stats
 * [change] Updated dashboard
 * [change] Uses APIv2
 
-= 2.5 =
+= 2.5 - 8 July, 2018 =
 * [change] Compatibility update
 * [change] Updated dashboard
 * [change] More clear error displays if things go wrong
 
-= 2.4.2 =
+= 2.4.2 - 17 May, 2018 =
 * [change] Compatibility update
 * [change] Updated dashboard
 
-= 2.4.1 =
+= 2.4.1 - 12 December, 2017=
 * [change] Re-arranged the dashboard
 * [change] Improved compatibility with WordPress
 * [change] Api updates
 
-= 2.4 =
+= 2.4 - 10 June, 2017 =
 * [fix] Better field sanitizing to better deal with copy&paste behavior
 * [fix] Better domain filtering
 * [fix] Better email handling
 * [fix] No more endless linebreaks in the .htaccess file
 * [change] Dashboard tweaks
 
-= 2.3 =
+= 2.3 - 14 May, 2017 =
 * [fix] Dashboard tweaks
 
-= 2.2 =
+= 2.2 - 19 April, 2017 =
 * [fix] Dashboard tweaks
 
-= 2.1.1 =
+= 2.1.1 - 4 April, 2017 =
 * [fix] Registration reminder shows up correctly
 
-= 2.1 =
+= 2.1 - 7 March, 2017 =
 * [new] Review reminder
 * [new] Registration reminder
 
-= 2.0 =
+= 2.0 - 3 March, 2017 =
 * [new] Easily report referral spam domains
 * [new] Dashboard page in Tools menu
 * [new] Daily blocklist updates
 * [change] Restructured the whole plugin
 
-= 1.8.1 =
+= 1.8.1 - 5 February, 2017 =
 * Development taken over by Arnan de Gans
 
-All recent changes are available on the [Analytics Spam Blocker website](https://ajdg.solutions/plugins/analytics-spam-blocker/).
-
 NOTE: Unsolicited offers, partnerships, job offers, promotional emails or product offers to "enhance" my business or products through this site or any means are not appreciated and will most likely be ignored.
-
-== Upgrade Notice ==
-
-Communication error with the server for some people.
 
 == Screenshots ==
 
