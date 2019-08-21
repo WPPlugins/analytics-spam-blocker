@@ -295,14 +295,14 @@ function asb_help_info() {
         'content' => '<h4>Why report Referral Spam?</h4>'.
         	'<p>We all want accurate and true analytics for our websites. With the growing trend of Analytics Referral Spam monitoring analytics can be a cumbersome and misleading affair. Analytics dashboards such as those from Google Analytics are increasingly irrelevant if you do not counter against spam domains showing up in your referrals. Your reports are important to combat referral spam!</p>'.
         	'<h4>What happens to reported domains?</h4>'.
-        	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'.
-			'<p><strong>'.__('Need help?', 'analytics-spam-blocker').'</strong> <a href="https://ajdg.solutions/forums/" target="_blank">'.__('Support Forum', 'analytics-spam-blocker').'</a> & <a href="https://ajdg.solutions/contact/" target="_blank">'.__('Contact Form', 'analytics-spam-blocker').'</a>.</p>'
+        	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'
 	));
     $screen->add_help_tab(array(
         'id' => 'asb_thanks',
         'title' => 'Thank You',
         'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
-        '<p><strong>Add me:</strong> <a href="https://www.facebook.com/adegans/" target="_blank">Facebook</a>, <a href="https://www.linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a> <strong>More Plugins:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions</a> <strong>Arnan\'s Site:</strong> <a href="https://www.arnan.me/" target="_blank">arnan.me</a></p>'
+        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions website</a>, <a href="https://ajdgsolutions.tumblr.com" target="_blank">AJdG Solutions Tumblr</a> and on <a href="https://www.facebook.com/ajdgsolutions/" target="_blank">Facebook</a>.<br />'.
+        '<strong>Personal:</strong> <a href="https://www.arnan.me" target="_blank">arnan.me website</a> also Arnan has <a href="https://arnandegans.tumblr.com" target="_blank">Tumblr</a>, <a href="https://www.twitter.com/arnandegans/" target="_blank">Twitter</a> and <a href="https://linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a>.</p>'
 	));
 }
 
