@@ -6,7 +6,7 @@ Author: Arnan de Gans
 Author URI: https://www.arnan.me/
 Description: This plugin blocks spam sites like semalt.com and buttons-for-website.com from reaching your website and affecting your Google Analytics statistics.
 Text Domain: analytics-spam-blocker
-Version: 2.9.1
+Version: 2.9.2
 License: GPLv3
 */
 

@@ -76,34 +76,46 @@ $subscription = get_option('asb_subscription');
 			</div>
 
 			<div class="ajdg-postbox">
-				<h2 class="ajdg-postbox-title"><?php _e('Plugins and Services by Arnan de Gans', 'analytics-spam-blocker'); ?></h2>
-				<div style="width: 100%; text-align: center;">
-					<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
-						<a href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/monetize-your-site.jpg", __FILE__); ?>" alt="AdRotate Professional" width="228" height="120"></div></a>
-						<a href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank"><div class="title"><?php _e('AdRotate Professional', 'analytics-spam-blocker'); ?></div></a>
-						<div class="sub_title"><?php _e('WordPress Plugin', 'analytics-spam-blocker'); ?></div>
-						<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank">Starting at &euro; 39,-</a></div>
-						<hr>
-						<div class="description"><?php _e('Run successful advertisement campaigns on your WordPress website within minutes with AdRotate Professional.', 'analytics-spam-blocker'); ?></div>
-					</div>
+				<h2 class="ajdg-postbox-title"><?php _e('Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h2>
+				<div id="stats" class="ajdg-postbox-content">
+					<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
+					<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
+					<p><center><a class="button-primary" href="https://www.arnan.me/donate.html" target="_blank"><?php _e('Donate via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post"><?php _e('Write review on WordPress.org', 'analytics-spam-blocker'); ?></a></center></p>
 
-					<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
-						<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/wordpress-maintenance.jpg", __FILE__); ?>" alt="WordPress Maintenance & Updates" width="228" height="120"></div></a>
-						<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank"><div class="title"><?php _e('Maintenance & updates', 'analytics-spam-blocker'); ?></div></a>
-						<div class="sub_title"><?php _e('Professional service', 'analytics-spam-blocker'); ?></div>
-						<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank">Starting at &euro; 22,50</a></div>
-						<hr>								
-						<div class="description"><?php _e('Get all the latest updates for WordPress, plugins and themes. Delete spam and clean up files.', 'analytics-spam-blocker'); ?></div>
-					</div>
-
-					<div class="ajdg-sales-widget" style="display: inline-block;">
-						<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/single-page-checkout.jpg", __FILE__); ?>" alt="WooCommerce Single Page Checkout" width="228" height="120"></div></a>
-						<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank"><div class="title"><?php _e('Single Page Checkout', 'analytics-spam-blocker'); ?></div></a>
-						<div class="sub_title"><?php _e('WooCommerce Plugin', 'analytics-spam-blocker'); ?></div>
-						<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank">Only &euro; 10,-</a></div>
-						<hr>
-						<div class="description"><?php _e('Merge your cart and checkout pages into one single page in seconds with no setup required at all.', 'analytics-spam-blocker'); ?></div>
-					</div>
+					<p><strong><?php _e('Plugins and services', 'analytics-spam-blocker'); ?></strong></p>
+					<table width="100%">
+						<tr>
+							<td width="33%">
+								<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
+									<a href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/monetize-your-site.jpg", __FILE__); ?>" alt="AdRotate Professional" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank"><div class="title"><?php _e('AdRotate Professional', 'analytics-spam-blocker'); ?></div></a>
+									<div class="sub_title"><?php _e('WordPress Plugin', 'analytics-spam-blocker'); ?></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/adrotate-pro-single/" target="_blank">Starting at &euro; 39,-</a></div>
+									<hr>
+									<div class="description"><?php _e('Run successful advertisement campaigns on your WordPress website within minutes.', 'analytics-spam-blocker'); ?></div>
+								</div>							
+							</td>
+							<td width="33%">
+								<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
+									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/wordpress-maintenance.jpg", __FILE__); ?>" alt="WordPress Maintenance" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank"><div class="title"><?php _e('WP Maintenance', 'analytics-spam-blocker'); ?></div></a>
+									<div class="sub_title"><?php _e('Professional service', 'analytics-spam-blocker'); ?></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/" target="_blank">Starting at &euro; 22,50</a></div>
+									<hr>								
+									<div class="description"><?php _e('Get all the latest updates for WordPress and plugins. Maintenance, delete spam and clean up files.', 'analytics-spam-blocker'); ?></div>
+								</div>
+							</td>
+							<td>
+								<div class="ajdg-sales-widget" style="display: inline-block;">
+									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/single-page-checkout.jpg", __FILE__); ?>" alt="WooCommerce Single Page Checkout" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank"><div class="title"><?php _e('Single Page Checkout', 'analytics-spam-blocker'); ?></div></a>
+									<div class="sub_title"><?php _e('WooCommerce Plugin', 'analytics-spam-blocker'); ?></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/woocommerce-single-page-checkout/" target="_blank">Only &euro; 10,-</a></div>
+									<hr>
+									<div class="description"><?php _e('Merge your cart and checkout pages into one single page in seconds with no setup required at all.', 'analytics-spam-blocker'); ?></div>
+								</div>
+							</td>
+					</table>
 				</div>
 			</div>
 
@@ -153,15 +165,10 @@ $subscription = get_option('asb_subscription');
 			</div>
 			
 			<div class="ajdg-postbox">
-				<h2 class="ajdg-postbox-title"><?php _e('Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h2>
+				<h2 class="ajdg-postbox-title"><?php _e('News & Updates', 'analytics-spam-blocker'); ?></h2>
 				<div id="support-news" class="ajdg-postbox-content">
-					<p><strong><?php _e('Support Analytics Spam Blocker', 'analytics-spam-blocker'); ?></strong></p>
-					<p><?php _e('Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Thanks for your support!', 'analytics-spam-blocker'); ?></p>
-					<p><center><a class="button-primary" href="https://www.arnan.me/donate.html" target="_blank"><?php _e('Donate via Paypal', 'analytics-spam-blocker'); ?></a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post"><?php _e('Write review on WordPress.org', 'analytics-spam-blocker'); ?></a></center></p>
+					<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the AJdG Solutions website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="AJdG Solutions website" /></a><a href="https://www.twitter.com/arnandegans" title="Arnan de Gans on Twitter" target="_blank"><img src="<?php echo plugins_url("/images/buttons/4.png", __FILE__); ?>" alt="Arnan de Gans on Twitter" /></a><a href="https://ajdgsolutions.tumblr.com" title="AJdG Solutions on Tumblr" target="_blank"><img src="<?php echo plugins_url("/images/buttons/3.png", __FILE__); ?>" alt="AJdG Solutions on Tumblr" /></a></center></p>
 
-					<p><center><a href="https://www.arnan.me" title="Visit Arnan's website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/1.png", __FILE__); ?>" alt="Arnan de Gans website" /></a><a href="https://ajdg.solutions" title="Visit the Analytics Spam Blocker website" target="_blank"><img src="<?php echo plugins_url("/images/buttons/2.png", __FILE__); ?>" alt="Analytics Spam Blocker website" /></a><a href="https://ajdgsolutions.tumblr.com" title="AJdG Solutions on Tumblr" target="_blank"><img src="<?php echo plugins_url("/images/buttons/3.png", __FILE__); ?>" alt="AJdG Solutions on Tumblr" /></a></center></p>
-
-					<p><strong><?php _e('News & Updates', 'analytics-spam-blocker'); ?></strong></p>
 					<?php wp_widget_rss_output(array(
 						'url' => array('http://ajdg.solutions/feed/'), 
 						'items' => 4, 

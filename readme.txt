@@ -3,8 +3,8 @@ Contributors: adegans
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
 Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.6
-Tested up to: 5.2.2
-Stable tag: 2.9.1
+Tested up to: 5.4
+Stable tag: 2.9.2
 License: GPLv3
 
 This plugin blocks spam sites like semalt.com and buttons-for-website.com and hundreds more. Report new domains to block and get your analytics back!
@@ -34,7 +34,17 @@ We've developed a unique reporting system where you can easily report suspicious
 = Who manages the blocklist updates? =
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/).
 
+= I need help with this plugin =
+Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/)
+
+= This is cool, do you have more plugins? =
+Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/)
+
 == Changelog ==
+
+= 2.9.2 - 9 September, 2019 =
+* [fix] Dashboard widgets showing properly
+* [i18n] Updated translations
 
 = 2.9.1 - 30 August, 2019 =
 * [change] Dashboard tweaks
