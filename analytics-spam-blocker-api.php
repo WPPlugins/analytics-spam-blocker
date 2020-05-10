@@ -84,7 +84,12 @@ function asb_api_response($request = '', $uninstall = false, $report = false) {
 
 	$now = current_time('timestamp');
 	$subscription = get_option('asb_subscription');
-	$args = array('headers' => array('User-Agent' => 'Analytics Spam Blocker;' . get_option('siteurl')), 'sslverify' => false);
+
+	if(!function_exists('get_plugins')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	$plugins = get_plugins();
+	$plugin_version = $plugins['analytics-spam-blocker/analytics-spam-blocker.php']['Version'];
+
+	$args = array('headers' => array('User-Agent' => 'Analytics Spam Blocker/'.$plugin_version.';' . get_option('siteurl')), 'sslverify' => false);
 
 	$instance = ($request == 'register') ? 'reg' : $subscription['instance'];
 	$auth = base64_encode($instance.':'.get_option('siteurl'));

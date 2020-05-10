@@ -1,18 +1,18 @@
 <?php
 /*
 Plugin Name: Analytics Spam Blocker
-Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/
+Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?pk_campaign=analytics_spam_blocker
 Author: Arnan de Gans
-Author URI: https://www.arnan.me/
+Author URI: https://www.arnan.me/?pk_campaign=analytics_spam_blocker
 Description: This plugin blocks spam sites like semalt.com and buttons-for-website.com from reaching your website and affecting your Google Analytics statistics.
 Text Domain: analytics-spam-blocker
-Version: 2.9.2
+Version: 2.9.3
 License: GPLv3
 */
 
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2019 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2020 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any

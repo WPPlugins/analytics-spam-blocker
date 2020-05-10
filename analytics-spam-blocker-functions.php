@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2019 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2020 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans and Luke Williamson
@@ -260,7 +260,7 @@ function asb_notifications_dashboard() {
 		echo '<div class="updated" style="padding: 0; margin: 0;">';
 		echo '	<div class="ajdg_asb_notification">';
 		echo '		<div class="button_div"><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews?rate=5#postform">Rate Plugin</a></div>';
-		echo '		<div class="text">If you like <strong>Analytics Spam Blocker</strong> let the world know that you do. Thanks for your support!<br /><span>If you have questions, suggestions or something else that doesn\'t belong in a review, please <a href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/" target="_blank">get in touch</a>!</span></div>';
+		echo '		<div class="text">If you like <strong>Analytics Spam Blocker</strong> let the world know that you do. Thanks for your support!<br /><span>If you have questions, suggestions or something else that doesn\'t belong in a review, please <a href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/?pk_campaign=analytics_spam_blocker" target="_blank">get in touch</a>!</span></div>';
 		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=1"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
 		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
 		echo '	</div>';
@@ -301,8 +301,8 @@ function asb_help_info() {
         'id' => 'asb_thanks',
         'title' => 'Thank You',
         'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
-        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/" target="_blank">ajdg.solutions website</a> and on <a href="https://ajdgsolutions.tumblr.com" target="_blank">AJdG Solutions Tumblr</a>.<br />'.
-        '<strong>Personal:</strong> <a href="https://www.arnan.me" target="_blank">arnan.me website</a> also Arnan has <a href="https://arnandegans.tumblr.com" target="_blank">Tumblr</a>, <a href="https://www.twitter.com/arnandegans/" target="_blank">Twitter</a> and <a href="https://linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a>.</p>'
+        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/?pk_campaign=analytics_spam_blocker" target="_blank">ajdg.solutions website</a>.<br />'.
+        '<strong>Personal:</strong> <a href="https://www.arnan.me/?pk_campaign=analytics_spam_blocker" target="_blank">arnan.me website</a> also Arnan has <a href="https://www.twitter.com/arnandegans/" target="_blank">Twitter</a> and <a href="https://linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a>.</p>'
 	));
 }
 
@@ -311,8 +311,9 @@ function asb_help_info() {
  Since:		2.7.1
 -------------------------------------------------------------*/
 function asb_action_links($links) {
-	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/support/', 'Support');
-	$links['asb-arnan'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://www.arnan.me/', 'arnan.me');
+	$links['asb-settings'] = sprintf('<a href="%s" target="_blank">%s</a>', 'tools.php?page=analytics-spam-blocker', 'Settings');
+	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'Support');
+	$links['asb-ajdg'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'ajdg.solutions');
 
 	return $links;
 }
@@ -397,7 +398,7 @@ function asb_status($status) {
 function asb_nonce_error() {
 	echo '	<h2 style="text-align: center;">'.__('Oh no! Something went wrong!', 'analytics-spam-blocker').'</h2>';
 	echo '	<p style="text-align: center;">'.__('WordPress was unable to verify the authenticity of the url you have clicked. Verify if the url used is valid or log in via your browser.', 'analytics-spam-blocker').'</p>';
-	echo '	<p style="text-align: center;">'.__('If you have received the url you want to visit via email, you are being tricked!', 'analytics-spam-blocker').'</p>';
-	echo '	<p style="text-align: center;">'.__('Contact support if the issue persists:', 'analytics-spam-blocker').' <a href="https://ajdg.solutions/forums/?utm_campaign=forums&utm_medium=nonce-error&utm_source=analytics-spam-blocker" title="AJdG Solutions Support" target="_blank">AJdG Solutions Support</a>.</p>';
+	echo '	<p style="text-align: center;">'.__('If you have received the url you want to visit via email, you are probably being tricked!', 'analytics-spam-blocker').'</p>';
+	echo '	<p style="text-align: center;">'.__('Contact support if the issue persists:', 'analytics-spam-blocker').' <a href="https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker" title="AJdG Solutions Support" target="_blank">AJdG Solutions Support</a>.</p>';
 }
 ?>
