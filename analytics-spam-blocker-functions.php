@@ -311,7 +311,7 @@ function asb_help_info() {
  Since:		2.7.1
 -------------------------------------------------------------*/
 function asb_action_links($links) {
-	$links['asb-settings'] = sprintf('<a href="%s" target="_blank">%s</a>', 'tools.php?page=analytics-spam-blocker', 'Settings');
+	$links['asb-settings'] = sprintf('<a href="%s">%s</a>', 'tools.php?page=analytics-spam-blocker', 'Settings');
 	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'Support');
 	$links['asb-ajdg'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'ajdg.solutions');
 
