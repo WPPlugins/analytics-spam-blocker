@@ -3,8 +3,8 @@ Contributors: adegans
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
 Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.6
-Tested up to: 5.5
-Stable tag: 2.9.4
+Tested up to: 5.6
+Stable tag: 2.9.5
 License: GPLv3
 
 This plugin blocks spam sites like semalt.com and buttons-for-website.com and hundreds more. Report new domains to block and get your analytics back!
@@ -15,6 +15,11 @@ For any website or business owner, having Google Analytics and similar services 
 > Help make Analytics Spam Blocker better! Easily report referral spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
+
+= 2.9.5 - 27 December, 2020 =
+* Tested to work with WordPress 5.6
+* [change] Dashboard tweaks
+* [tweak] Better descriptions throughout the plugin
 
 = 2.9.4 - 3 August, 2020 =
 * Tested to work with WordPress 5.5

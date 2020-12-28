@@ -30,7 +30,7 @@ $subscription = get_option('asb_subscription');
 						<form name="report" id="post" method="post" action="tools.php?page=analytics-spam-blocker">
 							<?php wp_nonce_field('asb_nonce_report','asb_nonce_report'); ?>
 						
-							<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please report any domains you think that are referral spam domains via this form. If a domain gets reported enough times by different users it will be included in the main block list. This is an automated system and not a contact form.', 'analytics-spam-blocker'); ?></p>
+							<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please report any domains you think that are referral spam domains via this form. If a domain gets reported enough times by different users it will be included in the main block list. This is an automated system and not a contact form. While a subscription is anonymous, reports are not. Your data is never shared with anyone. But in the extremely rare event that we need to contact users about the report we ask that you include your name and email address.', 'analytics-spam-blocker'); ?></p>
 						
 							<p><label for="asb_report_username"><strong><?php _e('Your full name:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="1" name="asb_report_username" type="text" class="search-input" style="width:100%;" value="<?php echo $current_user->display_name;?>" autocomplete="off" /></label></p>
 							<p><label for="asb_report_email"><strong><?php _e('Your email address:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="2" name="asb_report_email" type="text" class="search-input" style="width:100%;" value="<?php echo $current_user->user_email;?>" autocomplete="off" /></label></p>
@@ -60,14 +60,14 @@ $subscription = get_option('asb_subscription');
 						</form>
 			
 					<?php } else { ?>
-						<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('When you activate your free subscription for updates you get access to automated blocklist updates and you can report domains to make the service better. You can spot these domains in your analytics tool.', 'analytics-spam-blocker'); ?></p>
+						<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('When you activate your free subscription for updates you get access to automated blocklist updates and you can report domains to make the plugin better. You can spot these domains in your website analytics.', 'analytics-spam-blocker'); ?></p>
 
-						<p><?php _e('A subscription is optional, the plugin includes a basic list of the most common domains which provides some basic protection. Unfortunately new domains appear every day. Click the button below to register and start receiving updated blocklists weekly. Your website data will not be sold. Nor will it be used for anything else but to provide the Analytics Spam Blocker service.', 'analytics-spam-blocker'); ?></p>
+						<p><?php _e('While a subscription is optional, it is highly recommended to subscribe to updates. The plugin includes a basic list of the most common domains which provides some basic protection. Unfortunately new domains appear every day. Click the button below to register and start receiving updated blocklists daily. Your registration is anonymous. And any data transmitted will not be sold or shared. Nor will it be used for anything else but to provide the Analytics Spam Blocker service.', 'analytics-spam-blocker'); ?></p>
 
 						<form name="register" id="post" method="post" action="tools.php?page=analytics-spam-blocker">
 							<?php wp_nonce_field('asb_nonce_register','asb_nonce_register'); ?>
 						
-							<p><center><input tabindex="1" type="submit" name="asb_register_site" class="button-primary" value="<?php _e('Register This Website', 'analytics-spam-blocker'); ?>" /></center></p>
+							<p><center><input tabindex="1" type="submit" name="asb_register_site" class="button-primary" value="<?php _e('Register for free', 'analytics-spam-blocker'); ?>" /></center></p>
 						</form>
 
 						<p><center><em><?php _e('Thank you for your consideration!', 'analytics-spam-blocker'); ?></em></center></p>

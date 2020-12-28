@@ -83,7 +83,28 @@ function asb_check_config() {
 	if(!$review) update_option('asb_hide_review', $two_days);
 	
 	$register = get_option('asb_hide_register');
-	if(!$register) update_option('asb_hide_register', $two_days);
+	if(!$register) update_option('asb_hide_register', current_time('timestamp'));
+}
+
+/*-------------------------------------------------------------
+ Name:      asb_update_finished
+ Purpose:   Run updater after updating automatically/via the dashboard
+ Since:		2.9.5
+-------------------------------------------------------------*/
+function asb_update_finished($upgrader_object, $options) {
+	if($options['action'] == 'update' AND $options['type'] === 'plugin' AND isset($options['plugins']))  {
+		foreach($options['plugins'] as $plugin) {
+			if($plugin == 'analytics-spam-blocker/analytics-spam-blocker.php') {
+
+				// Possibly reset registration banner
+				$is_reg = get_option('asb_subscription');
+				if($is_reg['status'] != 'reg') {
+					update_option('asb_hide_register', current_time('timestamp'));
+				}
+
+			}
+		}
+	}
 }
 
 /*-------------------------------------------------------------
@@ -269,11 +290,11 @@ function asb_notifications_dashboard() {
 
 	$register_banner = get_option('asb_hide_register');
 	$is_reg = get_option('asb_subscription');
-	if($register_banner != 1 AND $register_banner < (current_time('timestamp') - 259300) AND $is_reg['status'] != 'reg') {
+	if($register_banner != 1 AND $is_reg['status'] != 'reg') {
 		echo '<div class="updated" style="padding: 0; margin: 0;">';
 		echo '	<div class="ajdg_asb_notification">';
 		echo '		<div class="button_div"><a class="button" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
-		echo '		<div class="text">You\'re using <strong>Analytics Spam Blocker</strong> but have not registered for updates!<br /><span>Registering your website will enable the plugin to get new domains daily and unlocks the reporting tool in your dashboard!</span></div>';
+		echo '		<div class="text">You\'re using <strong>Analytics Spam Blocker</strong> but have not registered for free updates!<br /><span>Registering your website will enable the plugin to download referral spam domains daily and unlocks the <a href="tools.php?page=analytics-spam-blocker">reporting tool</a> in your dashboard!</span></div>';
 		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=2"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
 		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
 		echo '	</div>';
