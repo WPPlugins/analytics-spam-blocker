@@ -1,12 +1,11 @@
 <?php
 /* ------------------------------------------------------------------------------------
-*  COPYRIGHT AND TRADEMARK NOTICE
-*  Copyright 2016-2019 Arnan de Gans. All Rights Reserved.
-*  ADROTATE is a trademark of Arnan de Gans.
+*  COPYRIGHT NOTICE
+*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
-*  liability that might arise from it's use.
+*  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
 
 /*-------------------------------------------------------------

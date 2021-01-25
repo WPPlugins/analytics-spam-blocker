@@ -4,7 +4,7 @@ Tags: analytics spam, analytics, spam, analytics block, block google spam, googl
 Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.6
 Tested up to: 5.6
-Stable tag: 2.9.5
+Stable tag: 2.9.6
 License: GPLv3
 
 This plugin blocks spam sites like semalt.com and buttons-for-website.com and hundreds more. Report new domains to block and get your analytics back!
@@ -15,6 +15,10 @@ For any website or business owner, having Google Analytics and similar services 
 > Help make Analytics Spam Blocker better! Easily report referral spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
+
+= 2.9.6 - 25 January, 2021 =
+* Happy New Year
+* Added News&Update links
 
 = 2.9.5 - 27 December, 2020 =
 * Tested to work with WordPress 5.6
@@ -123,10 +127,10 @@ We've developed a unique reporting system where you can easily report suspicious
 In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?pk_campaign=analytics_spam_blocker).
 
 = I need help with this plugin =
-Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker)
+Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker) or send a message through [Telegram]{https://t.me/arnandegans}.
 
 = This is cool, do you have more plugins? =
-Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?pk_campaign=analytics_spam_blocker)
+Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?pk_campaign=analytics_spam_blocker).
 
 == Installation ==
 1. Navigate to Plugins > Add New in your dashboard.

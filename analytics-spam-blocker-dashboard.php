@@ -1,11 +1,11 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2020 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
-*  By using this code you agree to indemnify Arnan de Gans and Luke Williamson
-*  from any liability that might arise from using this software.
+*  By using this code you agree to indemnify Arnan de Gans from any
+*  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
 $blocklist = get_option('asb_domains');
 $last_check = $blocklist['updated'];
@@ -80,10 +80,10 @@ $subscription = get_option('asb_subscription');
 				<div id="stats" class="ajdg-postbox-content">
 					<p><strong>Your help and support is important</strong></p>
 					<p>Consider writing a review or making a donation if you like the plugin or if you find the plugin useful. Reviews cost you nothing but are super helpful as promotion which helps to ensure future development. Thank you for your consideration and support!</p>
-					<center><a class="button-primary" href="https://ajdg.solutions/go/donate" target="_blank">Donate via Paypal</a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/adrotate/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
+					<p><center><a class="button-primary" href="https://ajdg.solutions/go/donate" target="_blank">Donate via Paypal</a> <a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews/?rate=5#new-post">Write review on WordPress.org</a></center></p>
 
 					<p><strong>More plugins and services</strong></p>
-					<p>Check out these and more services in more details on my website. I also make more plugins. If you like AdRotate - Maybe you like some of those as well. Take a look at the <a href="https://ajdg.solutions/plugins/?pk_campaign=analytics_spam_blocker" target="_blank">plugins</a> and overall <a href="https://ajdg.solutions/pricing/?pk_campaign=analytics_spam_blocker" target="_blank">pricing</a> page for more.</p>
+					<p>Check out these and more services in more details on my website. I also make more plugins. If you like Analytics Spam Blocker - Maybe you like some of those as well. Take a look at the <a href="https://ajdg.solutions/plugins/?pk_campaign=analytics_spam_blocker" target="_blank">plugins</a> and overall <a href="https://ajdg.solutions/pricing/?pk_campaign=analytics_spam_blocker" target="_blank">pricing</a> page for more.</p>
 
 					<table width="100%">
 						<tr>
@@ -169,6 +169,8 @@ $subscription = get_option('asb_subscription');
 			<div class="ajdg-postbox">
 				<h2 class="ajdg-postbox-title"><?php _e('News & Updates', 'analytics-spam-blocker'); ?></h2>
 				<div id="support-news" class="ajdg-postbox-content">
+					<p><a href="https://t.me/ajdgsolutions" target="_blank" title="Subscribe to the AJdG Solutions channel on Telegram" class="button-primary"><i class="icn-tg"></i>Subscribe on Telegram</a> <a href="http://ajdg.solutions/feed/" target="_blank" title="Subscribe to the AJdG Solutions RSS feed!" class="button-primary"><i class="icn-rss"></i>Subscribe via RSS feed</a> <em>No account required!</em></p>
+
 					<?php wp_widget_rss_output(array(
 						'url' => array('http://ajdg.solutions/feed/'), 
 						'items' => 4, 

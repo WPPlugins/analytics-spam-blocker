@@ -1,11 +1,11 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2020 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
-*  By using this code you agree to indemnify Arnan de Gans and Luke Williamson
-*  from any liability that might arise from using this software.
+*  By using this code you agree to indemnify Arnan de Gans from any
+*  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
 
 /*-------------------------------------------------------------
