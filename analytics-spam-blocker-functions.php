@@ -1,18 +1,31 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2022 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
 *  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
 
+defined('ABSPATH') or die();
+
+/*-------------------------------------------------------------
+ Name:      asb_dashboard_scripts
+ Since:		3.0
+-------------------------------------------------------------*/
+function spamblocker_dashboard_scripts() {
+	$page = (isset($_GET['page'])) ? $_GET['page'] : '';
+    if(strpos($page, 'analytics-spam-blocker') !== false) {
+		wp_enqueue_script('goosebox', plugins_url('/library/goosebox.js', __FILE__));
+	}
+}
+
 /*-------------------------------------------------------------
  Name:      asb_dashboard_styles
  Since:		2.0
 -------------------------------------------------------------*/
-function asb_dashboard_styles() {
+function spamblocker_dashboard_styles() {
 	wp_enqueue_style('asb-admin-stylesheet', plugins_url('library/dashboard.css', __FILE__));
 }
 
@@ -22,22 +35,22 @@ function asb_dashboard_styles() {
 -------------------------------------------------------------*/
 function asb_activate() {
 	// Defaults
-	update_option('asb_subscription', array('status' => 'not_registered'));
-	update_option('asb_domains', array('updated' => 0, 'domains' => array()));
-	update_option('asb_stats', array('active_subscribers' => 'n/a', 'active_sites' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
-	update_option('asb_error', false);
-	update_option('asb_hide_review', current_time('timestamp'));
-	update_option('asb_hide_register', current_time('timestamp'));
+	add_option('ajdg_spamblocker_user', '');
+	add_option('ajdg_spamblocker_version', ASB_DATABASE);
+	add_option('ajdg_spamblocker_domains', array('updated' => 0, 'domain_count' => 0, 'domains' => array()));
+	add_option('ajdg_spamblocker_stats', array('active_subscribers' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
+	update_option('ajdg_spamblocker_hide_review', current_time('timestamp'));
+	update_option('ajdg_spamblocker_hide_birthday', current_time('timestamp'));
+
+	wp_schedule_event(time() + 120, 'daily', 'ajdg_api_stats_update');
 
 	// Set up htaccess
 	if((!file_exists(ABSPATH.'.htaccess') AND is_writable(ABSPATH)) OR is_writable(ABSPATH.'.htaccess')) {
 		// Edit htaccess
 		asb_edit_htaccess();
-		// Clean old config (Remove in 3.0 or so)
-		asb_clean_htaccess('# BEGIN Analytics Spam Blocker', '# END Analytics Spam Blocker');
 	} else {
 		// Not writable
-		wp_die(_e('Your .htaccess file or root WordPress directory is not writable'));
+		wp_die('Analytics Spam Blocker can not add the referral spam rules to your .htaccess file. Make sure it is writable. Contact your hosting provider if you are not sure how to resolve this issue.<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.'); 
 	}
 }
 
@@ -46,21 +59,19 @@ function asb_activate() {
  Since:		2.0
 -------------------------------------------------------------*/
 function asb_deactivate() {
-	// Cancel API subscription
-	$subscription = get_option('asb_subscription');
-	if($subscription['status'] == 'reg') {
-		asb_api_deactivate();
-		wp_clear_scheduled_hook('asb_blocklist_update');
-	}
-	
 	// Delete data
-	delete_option('asb_subscription');
-	delete_option('asb_domains');
-	delete_option('asb_reports'); // Obsolete
-	delete_option('asb_stats');
-	delete_option('asb_error');
-	delete_option('asb_hide_review');
-	delete_option('asb_hide_register');
+	delete_option('ajdg_spamblocker_user');
+	delete_option('ajdg_spamblocker_domains');
+	delete_option('ajdg_spamblocker_stats');
+	delete_option('ajdg_spamblocker_hide_review');
+	delete_option('ajdg_spamblocker_hide_birthday');
+
+	wp_clear_scheduled_hook('ajdg_api_stats_update');
+
+	delete_option('ajdg_spamblocker_error'); // Obsolete
+	delete_option('ajdg_spamblocker_subscription'); // Obsolete
+	delete_option('ajdg_spamblocker_reports'); // Obsolete
+	delete_option('ajdg_spamblocker_hide_register'); // Obsolete
 
 	// Clean .htaccess
 	if(is_writable(ABSPATH.'.htaccess')) {
@@ -79,30 +90,36 @@ function asb_deactivate() {
 function asb_check_config() {
 	$two_days = current_time('timestamp') + (2 * 86400);
 
-	$review = get_option('asb_hide_review');
-	if(!$review) update_option('asb_hide_review', $two_days);
+	$user = get_option('ajdg_spamblocker_user');
+	if(!$user) update_option('ajdg_spamblocker_user', '');
 	
-	$register = get_option('asb_hide_register');
-	if(!$register) update_option('asb_hide_register', current_time('timestamp'));
+	$domains = get_option('ajdg_spamblocker_domains');
+	if(!$domains) update_option('ajdg_spamblocker_domains', array('updated' => 0, 'domain_count' => 0, 'domains' => array()));
+	
+	$stats = get_option('ajdg_spamblocker_stats');
+	if(!$stats) update_option('ajdg_spamblocker_stats', array('active_subscribers' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
+	
+	$review = get_option('ajdg_spamblocker_hide_review');
+	if(!$review) update_option('ajdg_spamblocker_hide_review', $two_days);
+	
+	$birthday = get_option('ajdg_spamblocker_hide_birthday');
+	if(!$birthday) update_option('ajdg_spamblocker_hide_birthday', current_time('timestamp'));
 }
 
 /*-------------------------------------------------------------
- Name:      asb_update_finished
- Purpose:   Run updater after updating automatically/via the dashboard
- Since:		2.9.5
+ Name:      asb_check_upgrade
+ Purpose:   Checks if the plugin needs to upgrade stuff
+ Since:		3.0
 -------------------------------------------------------------*/
-function asb_update_finished($upgrader_object, $options) {
-	if($options['action'] == 'update' AND $options['type'] === 'plugin' AND isset($options['plugins']))  {
-		foreach($options['plugins'] as $plugin) {
-			if($plugin == 'analytics-spam-blocker/analytics-spam-blocker.php') {
-
-				// Possibly reset registration banner
-				$is_reg = get_option('asb_subscription');
-				if($is_reg['status'] != 'reg') {
-					update_option('asb_hide_register', current_time('timestamp'));
-				}
-
-			}
+function asb_check_upgrade() {	
+	if(version_compare(PHP_VERSION, '5.6.0', '<') == -1) { 
+		deactivate_plugins(plugin_basename('analytics-spam-blocker/analytics-spam-blocker.php'));
+		wp_die('Analytics Spam Blocker 3.0 and newer requires PHP 5.6 or higher. Your server reports version '.PHP_VERSION.'. Contact your hosting provider about upgrading your server!<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.'); 
+	} else {
+		$asb_version = get_option('ajdg_spamblocker_version', 0);
+		if($asb_version < ASB_DATABASE) {
+			asb_edit_htaccess();
+			update_option('ajdg_spamblocker_version', ASB_DATABASE);
 		}
 	}
 }
@@ -112,134 +129,57 @@ function asb_update_finished($upgrader_object, $options) {
  Since:		2.0
 -------------------------------------------------------------*/
 function asb_schedule_updates() {
-	if(!wp_next_scheduled('asb_blocklist_update')) wp_schedule_event(time() + 120, 'daily', 'asb_blocklist_update');
+	if(!wp_next_scheduled('ajdg_spamblocker_blocklist_update')) wp_schedule_event(time() + 120, 'daily', 'ajdg_spamblocker_blocklist_update');
 }
 
 /*-------------------------------------------------------------
- Name:      asb_rules
- Since:		2.0
+ Name:      asb_domain_list
+ Since:		3.0
 -------------------------------------------------------------*/
-function asb_rules() {
-	$rules[] = "\n\n# Analytics Spam Blocker - Start\n";
-	$rules[] = "SetEnvIfNoCase Referer semalt.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer darodar.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer buttons-for-website.com spambot=yes\n";	
-	$rules[] = "SetEnvIfNoCase Referer fbdownloader.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer descargar-musicas-gratis.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer baixar-musicas-gratis.comsavetubevideo.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer srecorder.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer kambasoft.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer ilovevitaly.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer ilovevitaly.co spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer ilovevitaly.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer blackhatworth.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer priceg.com spambot=yes\n";		
-	$rules[] = "SetEnvIfNoCase Referer backgroundpictures.net spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer embedle.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer extener.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer extener.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer fbfreegifts.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer feedouble.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer feedouble.net spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer japfm.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer joinandplay.me spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer joingames.org spambot=yes\n";	
-	$rules[] = "SetEnvIfNoCase Referer iskalko.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer musicprojectfoundation.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer myprintscreen.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer slftsdybbg.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer edakgfvwql.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer openfrost.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer openfrost.net spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer openmediasoft.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer serw.clicksor.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer socialseet.ru spambot=yes\n";	
-	$rules[] = "SetEnvIfNoCase Referer sharebutton.net spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer cityadspix.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer screentoolkit.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer softomix.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer softomix.net spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer softomix.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer gobongo.info spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer myftpupload.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer websocial.me spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer luxup.ru spambot=yes\n";		
-	$rules[] = "SetEnvIfNoCase Referer ykecwqlixx.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer soundfrost.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer seoexperimenty.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer cenokos.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer star61.de spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer superiends.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer vapmedia.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer econom.co spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer vodkoved.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer adcash.com spambot=yes\n";	
-	$rules[] = "SetEnvIfNoCase Referer videofrost.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer youtubedownload.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer zazagames.org spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer 7makemoneyonline.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer ranksonic.info spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer yougetsignal.com spambot=yes\n";	
-	$rules[] = "SetEnvIfNoCase Referer cenoval.ru spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer simple-share-buttons.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer o-o-6-o-o.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer o-o-8-o-o.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer s.click.aliexpress.com spambot=yes\n";		
-	$rules[] = "SetEnvIfNoCase Referer social-buttons.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer best-seo-offer.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer best-seo-solution.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer buttons-for-your-website.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer www.get-free-traffic-now.com spambot=yes\n";
-	$rules[] = "SetEnvIfNoCase Referer free-share-buttons.co spambot=yes\n";
-	
-	$rules[] = "Order allow,deny\n";
-	$rules[] = "Allow from all\n";
-	$rules[] = "Deny from env=spambot\n";
-	$rules[] = "# Analytics Spam Blocker - End\n";
-	
-	return $rules;
+function asb_domain_list() {
+	return array('1-best-seo.com', '1-do-now.com', '100-reasons-for-seo.com', '100dollars-seo.com', '12-reasons-for-seo.com', '15-reasons-for-seo.com', '16-reasons-for-seo.com', '17-reasons-for-seo.com', '2-go-now.xyz', '4webmasters.org', '500-good-starts.xyz', '7-best-seo.com', '7makemoneyonline.com', '9-best-seo.com', '9-reasons-for-seo.com', '99-reasons-for-seo.com', 'a-hau.mk', 'accept-bitcoinser-plugin.info', 'acceptof-bitcoins-plugin.info', 'account-my1.xyz', 'adcash.com', 'ads-autoseo.com', 'ads-seo-manager.com', 'ads-seo-services.com', 'ads-seoservices.com', 'ads-services-seo.com', 'advert-seo.com', 'advertising-seo.com', 'adviceforum.info', 'affordable-link-building.com', 'ai-seo-services.com', 'amanda-porn.ga', 'anal-acrobats.hol.es', 'analytics-for-seo.com', 'ann-advert1.xyz', 'anticrawler.org', 'auto-seo-service.com', 'auto-seo-service.org', 'autoseo-b2b-seo-service.com', 'autoseo-b2b-seo-services.com', 'autoseo-b2b-services.com', 'autoseo-expert.com', 'autoseo-service.org', 'autoseo-trial-for-1-dollar.com', 'autoseo-trial-for-1.com', 'autoseoservice.org', 'autoseotips.com', 'backgroundpictures.net', 'backlinks-fast-top.com', 'baixar-musicas-gratis.comsavetubevideo.com', 'best-deal-hdd.pro', 'best-seo-offer.com', 'best-seo-solution.com', 'bestwebsiteawards.com', 'bestwebsitesawards.com', 'better-seo-promotion.com', 'big-seo-deal.com', 'blackhatworth.com', 'buttons-for-website.com', 'buttons-for-your-website.com', 'buy-cheap-online.info', 'cambridgeshire.libnet.info', 'cenokos.ru', 'cenoval.ru', 'cfsrating.sonicwall.com', 'check-pro1.xyz', 'chicago-daily-newsoo.info', 'chicago-dailyity-news.info', 'cityadspix.com', 'coverage-my.com', 'cyprusbuyproperties.com', 'dailyrank.net', 'darodar.com', 'depositfiles-porn.ga', 'descargar-musica-gratis.net', 'descargar-musicas-gratis.com', 'display-your-ads-hereti.info', 'display-your-ads-herez.info', 'dombestofferhdd.info', 'domination.ml', 'earnoo-money.info', 'econom.co', 'edakgfvwql.ru', 'embedle.com', 'enarchea.com', 'enter-url-1.xyz', 'extener.com', 'extener.org', 'fast-seo-links.com', 'fbdownloader.com', 'fbfreegifts.com', 'feedouble.com', 'feedouble.net', 'for-marketerser.info', 'forum69.info', 'free-seo-consultation.com', 'free-seo-help.org', 'free-share-buttons.co', 'free-share-buttons.com', 'free-social-buttons.com', 'free-stat1.xyz', 'generalporn.org', 'get-here-web.com', 'get-links-seo.com', 'get-more-freeen-visitors.info', 'get-seo-help.com', 'getity-more-free-visitors.info', 'gobongo.info', 'googlsucks.com', 'gotovim-doma.ru', 'growth-hackinger.info', 'guardlink.org', 'howblog.top', 'howtostopreferralspam.eu', 'hulfingtonpost.com', 'humanorightswatch.org', 'ilovevitaly.co', 'ilovevitaly.com', 'ilovevitaly.ru', 'iskalko.ru', 'ivegetadsincome.info', 'japfm.com', 'joinandplay.me', 'joingames.org', 'kakablog.net', 'kambasoft.com', 'krumble-adsist.info', 'krumble-adsive.info', 'krumblede-ads.info', 'krumblely-advertising.info', 'lapik1.xyz', 'lavasoft.gosearchresults.com', 'lets-go-now.com', 'local-seo-for-multiple-locations.com', 'lomb.co', 'lombia.co', 'luxup.ru', 'meendo-free-traffic.ga', 'musicprojectfoundation.com', 'my-seo-promotion.com', 'myftpupload.com', 'myprintscreen.com', 'netvibes.com', 'notify.bluecoat.com', 'nubuildered.info', 'nubuilderify.info', 'nubuilderist.info', 'o-o-6-o-o.com', 'o-o-8-o-o.com', 'offers.bycontext.com', 'one-a-plus.xyz', 'openfrost.com', 'openfrost.net', 'openmediasoft.com', 'oqowsjujpjgqgrlzac.com', 'perform-like-alibabaty.info', 'pingl.net', 'pornhub-forum.ga', 'pornhubforum.tk', 'powitania.pl', 'priceg.com', 'prodvigator.ua', 'promotion-for99.com', 'ranksonic.info', 'ranksonic.org', 'rapidgator-porn.ga', 'redtube-talk.ga', 'resell-seo-services.com', 'resellerclub.com', 's.click.aliexpress.com', 'sanjosestartups.com', 'screentoolkit.com', 'sdrlj.enarchea.com', 'search.tb.ask.com', 'secret-promotion.com', 'securesuite.co.uk', 'semalt.com', 'semaltmedia.com', 'seo-b2b-analytics.com', 'seo-b2b.com', 'seo-for-b2b.com', 'seo-helper.org', 'seo-on-auto.com', 'seo-services-ads.com', 'seo-services-b2b.com', 'seo-services-with-results.com', 'seo-services-wordpress.com', 'seoexperimenty.ru', 'seogoodhelper.com', 'serw.clicksor.com', 'sexyteens.hol.es', 'sharebutton.net', 'sharebutton.org', 'simple-share-buttons.com', 'site.ru', 'sitevaluation.org', 'slftsdybbg.ru', 'smailik.org', 'social-buttons.com', 'socialseet.ru', 'softomix.com', 'softomix.net', 'softomix.ru', 'soundfrost.org', 'srecorder.com', 'star61.de', 'start.otgmanagement.com', 'success-seo.com', 'super-seo-guru.com', 'superiends.org', 'symbaloo.com', 'synerity.com', 'tasteidea.com', 'theguardlan.com', 'torontoplumbinggroup.com', 'torture.ml', 'traffic-paradise.org', 'trafficmonetize.org', 'vapmedia.org', 'viandpet.com', 'videofrost.com', 'videos-for-your-business.com', 'view.contextualyield.com', 'vodkoved.ru', 'wakeupseoconsultant.com', 'webcrawler.com', 'webmaster-traffic.com', 'webmonetizer.net', 'website-errors-scanner.com', 'websocial.me', 'worldwide-seo-services.com', 'www.event-tracking.com', 'www.get-free-traffic-now.com', 'www.kabbalah-red-bracelets.com', 'www1.free-share-buttons.top', 'yes-do-now.com', 'yesgood-now.com', 'ykecwqlixx.ru', 'yougetsignal.com', 'youporn-forum.ga', 'youporn-forum.uni.me', 'your-good-links.com', 'your-seo-promotion-service.com', 'youtubedownload.org', 'zazagames.org');
 }
-
 /*-------------------------------------------------------------
  Name:      asb_edit_htaccess
  Since:		2.0
 -------------------------------------------------------------*/
-function asb_edit_htaccess($rules = false) {
-	// Defaults
-	$formatted = false;
-	$file_content = $new_rules = array();
-	
-	// Remove current rules
-	asb_clean_htaccess('# Analytics Spam Blocker - Start', '# Analytics Spam Blocker - End');
-
-	// Read current file without rules
+function asb_edit_htaccess() {
 	if(file_exists(ABSPATH.'.htaccess')){
-		$file_content = file(ABSPATH.'.htaccess');			
-	}
-	
-	// Format downloaded rules if any
-	if($rules) {
-		$formatted[] = "\n\n# Analytics Spam Blocker - Start\n";
-		foreach($rules as $rule) {
-			$formatted[] = "SetEnvIfNoCase Referer $rule spambot=yes\n";
-		}	
-		$formatted[] = "Order allow,deny\n";
-		$formatted[] = "Allow from all\n";
-		$formatted[] = "Deny from env=spambot\n";
-		$formatted[] = "# Analytics Spam Blocker - End\n";
-	}
+		$file_content = $new_content = array();
+		
+		// Create domain array
+		$standard_domains = asb_domain_list();
+		$custom_domains = get_option('ajdg_spamblocker_domains', array());
+		$rules = array_unique(array_merge($standard_domains, $custom_domains['domains']));
 
-	$new_rules = (!is_array($formatted)) ? asb_rules() : $formatted; // Use original rules if there is nothing else.
-	$lines = array_merge($file_content, $new_rules);
-	unset($file_content, $new_rules);
+		// Update domain count
+		$custom_domains['domain_count'] = count($rules);
+		update_option('ajdg_spamblocker_domains', $custom_domains);
 	
-	// Write new rules
-	$fp = fopen(ABSPATH.'.htaccess', 'w');
-	foreach($lines as $line){
-		fwrite($fp, "$line");
+		// Remove current rules
+		asb_clean_htaccess('# Analytics Spam Blocker - Start', '# Analytics Spam Blocker - End');
+
+		$new_content[] = "\n\n# Analytics Spam Blocker - Start\n";
+		foreach($rules as $rule) {
+			$new_content[] = "SetEnvIfNoCase Referer $rule spambot=yes\n";
+		}	
+		$new_content[] = "Order allow,deny\n";
+		$new_content[] = "Allow from all\n";
+		$new_content[] = "Deny from env=spambot\n";
+		$new_content[] = "# Analytics Spam Blocker - End\n";
+
+		// Read current file without rules
+		$file_content = file(ABSPATH.'.htaccess');			
+		$file_content = array_merge($file_content, $new_content);
+	
+		// Write new rules
+		$fp = fopen(ABSPATH.'.htaccess', 'w');
+		foreach($file_content as $line){
+			fwrite($fp, "$line");
+		}
+		fclose($fp);
+		unset($standard_domains, $custom_domains, $rules, $fp);
 	}
-	fclose($fp);
-	unset($fp);
 }
 
 /*-------------------------------------------------------------
@@ -270,33 +210,50 @@ function asb_clean_htaccess($start, $end) {
  Name:      asb_notifications_dashboard
  Since:		2.1
 -------------------------------------------------------------*/
-function asb_notifications_dashboard() {
+function spamblocker_notifications_dashboard() {
+	global $current_user;
+
 	if(isset($_GET['hide'])) {
-		if($_GET['hide'] == 1) update_option('asb_hide_review', 1);
-		if($_GET['hide'] == 2) update_option('asb_hide_register', 1);
+		if($_GET['hide'] == 1) update_option('ajdg_spamblocker_hide_review', 1);
+		if($_GET['hide'] == 2) update_option('ajdg_spamblocker_hide_birthday', current_time('timestamp') + (10 * MONTH_IN_SECONDS));
 	}
 
-	$review_banner = get_option('asb_hide_review');
-	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 1214600)) {
-		echo '<div class="updated" style="padding: 0; margin: 0;">';
-		echo '	<div class="ajdg_asb_notification">';
-		echo '		<div class="button_div"><a class="button" target="_blank" href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews?rate=5#postform">Rate Plugin</a></div>';
-		echo '		<div class="text">If you like <strong>Analytics Spam Blocker</strong> let the world know that you do. Thanks for your support!<br /><span>If you have questions, suggestions or something else that doesn\'t belong in a review, please <a href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/?pk_campaign=analytics_spam_blocker" target="_blank">get in touch</a>!</span></div>';
-		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=1"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
-		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
+	$displayname = (strlen($current_user->user_firstname) > 0) ? $current_user->user_firstname : $current_user->display_name;
+
+	// Updates
+	$asb_version = get_option('ajdg_spamblocker_version', 0);
+	if($asb_version < ASB_DATABASE) {
+		echo '<div class="ajdg-spamblocker-notification notice" style="">';
+		echo '	<div class="ajdg-spamblocker-notification-logo" style="background-image: url(\''.plugins_url('/images/notification.png', __FILE__).'\');"><span></span></div>';
+		echo '	<div class="ajdg-spamblocker-notification-message">Thanks for updating <strong>'.$displayname.'</strong>! You have almost completed updating <strong>Analytics Spam Blocker</strong>!<br />To complete the update <strong>click the button on the right</strong>. This may take a few seconds to complete!<br />For an overview of what has changed take a look at the <a href="https://ajdg.solutions/product/analytics-spam-blocker-for-wordpress/?pk_campaign=spamblocker&pk_keyword=finish_update_notification" target="_blank">development page</a> and usually there is an article on <a href="https://ajdg.solutions/blog/?pk_campaign=spamblocker&pk_keyword=finish_update_notification" target="_blank">the blog</a> with more information as well.</div>';
+		echo '	<div class="ajdg-spamblocker-notification-cta">';
+		echo '		<a href="tools.php?page=analytics-spam-blocker&action=update-db" class="ajdg-spamblocker-notification-act button-primary update-button">Finish update</a>';
 		echo '	</div>';
 		echo '</div>';
 	}
 
-	$register_banner = get_option('asb_hide_register');
-	$is_reg = get_option('asb_subscription');
-	if($register_banner != 1 AND $is_reg['status'] != 'reg') {
-		echo '<div class="updated" style="padding: 0; margin: 0;">';
-		echo '	<div class="ajdg_asb_notification">';
-		echo '		<div class="button_div"><a class="button" href="tools.php?page=analytics-spam-blocker">Register Plugin</a></div>';
-		echo '		<div class="text">You\'re using <strong>Analytics Spam Blocker</strong> but have not registered for free updates!<br /><span>Registering your website will enable the plugin to download referral spam domains daily and unlocks the <a href="tools.php?page=analytics-spam-blocker">reporting tool</a> in your dashboard!</span></div>';
-		echo '		<a class="close_notification" href="tools.php?page=analytics-spam-blocker&hide=2"><img title="Close" src="'.plugins_url('/images/icon-close.png', __FILE__).'" alt=""/></a>';
-		echo '		<div class="icon"><img title="Logo" src="'.plugins_url('/images/ajdg-logo.png', __FILE__).'" alt=""/></div>';
+	// Review
+	$review_banner = get_option('ajdg_spamblocker_hide_review');
+	if($review_banner != 1 AND $review_banner < (current_time('timestamp') - 1214600)) {
+		echo '<div class="ajdg-spamblocker-notification notice" style="">';
+		echo '	<div class="ajdg-spamblocker-notification-logo" style="background-image: url(\''.plugins_url('/images/notification.png', __FILE__).'\');"><span></span></div>';
+		echo '	<div class="ajdg-spamblocker-notification-message">If you like <strong>Analytics Spam Blocker</strong> let everyone know that you do. Thanks for your support!<br /><span>If you have questions, suggestions or something else that doesn\'t belong in a review, please <a href="https://ajdg.solutions/forums/forum/analytics-spam-blocker/?pk_campaign=spamblocker" target="_blank">get in touch</a>!</span></div>';
+		echo '	<div class="ajdg-spamblocker-notification-cta">';
+		echo '		<a href="https://wordpress.org/support/plugin/analytics-spam-blocker/reviews?rate=5#postform" class="ajdg-notification-act button-primary">Write Review</a>';
+		echo '		<a href="tools.php?page=analytics-spam-blocker&hide=1" class="ajdg-notification-dismiss">Maybe later</a>';
+		echo '	</div>';
+		echo '</div>';
+	}
+
+	// Birthday
+	$birthday_banner = get_option('ajdg_spamblocker_hide_birthday');
+	if($birthday_banner < current_time('timestamp') AND date('M', current_time('timestamp')) == 'Feb') {
+		echo '<div class="ajdg-spamblocker-notification notice" style="">';
+		echo '	<div class="ajdg-spamblocker-notification-logo" style="background-image: url(\''.plugins_url('/images/birthday.png', __FILE__).'\');"><span></span></div>';
+		echo '	<div class="ajdg-spamblocker-notification-message">Hey <strong>'.$displayname.'</strong>! Did you know it is Arnan his birtyday this month? February 9th to be exact. Wish him a happy birthday via Twitter!<br />Who is Arnan? He made Analytics Spam Blocker for you - Check out his <a href="https://www.arnan.me/?pk_campaign=spamblocker&pk_keyword=birthday_banner" target="_blank">website</a> or <a href="https://www.arnan.me/donate.html?pk_campaign=spamblocker&pk_keyword=birthday_banner" target="_blank">send a gift</a>.</div>';
+		echo '	<div class="ajdg-spamblocker-notification-cta">';
+		echo '		<a href="https://twitter.com/intent/tweet?text=Happy%20Birthday%20@arnandegans!%20From%20'.$displayname.'%20at%20'.home_url().'&hashtags=birthday" target="_blank" class="ajdg-spamblocker-notification-act button-primary goosebox"><i class="icn-t"></i>Wish Happy Birthday</a>';
+		echo '		<a href="tools.php?page=analytics-spam-blocker&hide=2" class="ajdg-spamblocker-notification-dismiss">Done it</a>';
 		echo '	</div>';
 		echo '</div>';
 	}
@@ -307,11 +264,11 @@ function asb_notifications_dashboard() {
  Purpose:   Help tab on all pages
  Since:		2.5
 -------------------------------------------------------------*/
-function asb_help_info() {
+function spamblocker_help_info() {
     $screen = get_current_screen();
 
     $screen->add_help_tab(array(
-        'id' => 'asb_reports',
+        'id' => 'ajdg_spamblocker_reports',
         'title' => __('Why report spam'),
         'content' => '<h4>Why report Referral Spam?</h4>'.
         	'<p>We all want accurate and true analytics for our websites. With the growing trend of Analytics Referral Spam monitoring analytics can be a cumbersome and misleading affair. Analytics dashboards such as those from Google Analytics are increasingly irrelevant if you do not counter against spam domains showing up in your referrals. Your reports are important to combat referral spam!</p>'.
@@ -319,11 +276,11 @@ function asb_help_info() {
         	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'
 	));
     $screen->add_help_tab(array(
-        'id' => 'asb_thanks',
+        'id' => 'ajdg_spamblocker_thanks',
         'title' => 'Thank You',
         'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
-        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/?pk_campaign=analytics_spam_blocker" target="_blank">ajdg.solutions website</a>.<br />'.
-        '<strong>Personal:</strong> <a href="https://www.arnan.me/?pk_campaign=analytics_spam_blocker" target="_blank">arnan.me website</a> also Arnan has <a href="https://www.twitter.com/arnandegans/" target="_blank">Twitter</a> and <a href="https://linkedin.com/in/arnandegans/" target="_blank">LinkedIn</a>.</p>'
+        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/?pk_campaign=spamblocker" target="_blank">ajdg.solutions website</a> and <a href="https://t.me/ajdgsolutions/" target="_blank">Telegram Channel</a>.<br />'.
+        '<strong>Personal:</strong> <a href="https://www.arnan.me/?pk_campaign=spamblocker" target="_blank">arnan.me website</a>, <a href="https://www.twitter.com/arnandegans/" target="_blank">Twitter</a> and <a href="https://t.me/arnandegans/" target="_blank">Telegram</a>.</p>'
 	));
 }
 
@@ -333,8 +290,8 @@ function asb_help_info() {
 -------------------------------------------------------------*/
 function asb_action_links($links) {
 	$links['asb-settings'] = sprintf('<a href="%s">%s</a>', 'tools.php?page=analytics-spam-blocker', 'Settings');
-	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'Support');
-	$links['asb-ajdg'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/?pk_campaign=analytics_spam_blocker&pk_kwd=action-links', 'ajdg.solutions');
+	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=spamblocker&pk_kwd=action-links', 'Support');
+	$links['asb-ajdg'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/?pk_campaign=spamblocker&pk_kwd=action-links', 'ajdg.solutions');
 
 	return $links;
 }
@@ -343,14 +300,14 @@ function asb_action_links($links) {
  Name:      asb_return
  Since:		2.0
 -------------------------------------------------------------*/
-function asb_return($page, $status, $args = null) {
+function asb_return($status, $args = null) {
 
-	if(strlen($page) > 0 AND ($status > 0 AND $status < 1000)) {
+	if($status > 0 AND $status < 1000) {
 		$defaults = array(
 			'status' => $status
 		);
 		$arguments = wp_parse_args($args, $defaults);
-		$redirect = 'tools.php?page=' . $page . '&'.http_build_query($arguments);
+		$redirect = 'tools.php?page=analytics-spam-blocker&'.http_build_query($arguments);
 	} else {
 		$redirect = 'tools.php?page=analytics-spam-blocker';
 	}
@@ -362,53 +319,45 @@ function asb_return($page, $status, $args = null) {
  Name:      asb_status
  Since:		2.0
 -------------------------------------------------------------*/
-function asb_status($status) {
-
-	$error = get_option('asb_error');
-
-	$before = '';
-	$between = '';
-	$after = '</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div>';
-
+function asb_status($status, $args = null) {
 	switch($status) {
 		case '200' :
-			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Website registered and update schedule set!', 'analytics-spam-blocker').'<br /><span>'.__('The blocklist will be updated every day in the background. If you notice referral spam domains in your analytics please report them!', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
+			echo '<div class="ajdg-spamblocker-notification notice" style="">';
+			echo '	<div class="ajdg-spamblocker-notification-logo" style="background-image: url(\''.plugins_url('/images/notification.png', __FILE__).'\');"><span></span></div>';
+			echo '	<div class="ajdg-spamblocker-notification-message"><strong>'.__('Thank you for your report!!', 'analytics-spam-blocker').'</strong><br /><span>'.__('The domain has been added to your custom block list. When the domain gets a few reports it will be included in the standard blocklist so everyone will benefit from your efforts.', 'analytics-spam-blocker').'</span></div>';
+			echo '</div>';
 		break;
 
 		case '201' :
-			echo '<div class="updated" style="padding: 0; margin: 0;"><div class="ajdg_asb_notification"><div class="text">'.__('Thank you for your report!', 'analytics-spam-blocker').'<br /><span>'.__('When the domain gets a few reports it will be included in the blocklist so everyone will benefit from your efforts.', 'analytics-spam-blocker').'</span></div><div class="icon"><img title="Analytics Spam Blocker Logo" width="60" src="'.plugins_url('/images/icon-report.png', __FILE__).'" alt=""/></div></div></div>';
+			echo '<div class="ajdg-spamblocker-notification notice" style="">';
+			echo '	<div class="ajdg-spamblocker-notification-logo" style="background-image: url(\''.plugins_url('/images/notification.png', __FILE__).'\');"><span></span></div>';
+			echo '	<div class="ajdg-spamblocker-notification-message"><strong>'.__('Report received!!', 'analytics-spam-blocker').'</strong><br /><span>'.__('The report has been received but did not meet the criteria for submission. Commonly this happens if a invalid domainname was submitted or information was missing from the form. Please try again later, or contact support if the issue persists.', 'analytics-spam-blocker').'</span></div>';
+			echo '</div>';
 		break;
 
+		// (all) Error messages
 		case '400' :
-			if($error) {
-				$status = (isset($error['status'])) ? $error['status'] : 'Error';
-				$text = (isset($error['error'])) ? $error['error'] : 'Unknown';
-			}
-			echo '<div class="error"><p>'.__('Something went wrong registering your website. Please review the error below and try again.', 'analytics-spam-blocker').'</p><p>'.$status.' - '.$text.'</p></div>';
+			echo '<div id="message" class="error"><p>'.__('Your name, email address and a referral domain name are required. Please try again.', 'analytics-spam-blocker').'</p></div>';
 		break;
-
+		
 		case '401' :
-			echo '<div class="error"><p>'.__('Your name, email address and a referral domain name are required. Please try again.', 'analytics-spam-blocker').'</p></div>';
+			echo '<div id="message" class="error"><p>'.__('The domain you are trying to report is not valid. Please try again.', 'analytics-spam-blocker').'</p></div>';
 		break;
 		
 		case '402' :
-			echo '<div class="error"><p>'.__('Something went wrong reporting the domain. Please try again.', 'analytics-spam-blocker').'</p></div>';
+			echo '<div id="message" class="error"><p>'.__('Please use your valid email address', 'analytics-spam-blocker').'</p></div>';
 		break;
-		
-		case '403' :
-			echo '<div class="error"><p>'.__('The domain you are trying to report is not valid. Please try again.', 'analytics-spam-blocker').'</p></div>';
+
+		case '500' :
+			echo '<div id="message" class="error"><p>'. __('The server responded with an error.', 'adrotate-pro') .'<br />'.$args['error'].'</p></div>';
 		break;
-		
-		case '403' :
-			echo '<div class="error"><p>'.__('Please use your valid email address', 'analytics-spam-blocker').'</p></div>';
-		break;
-		
+
 		default :
-			echo '<div class="error"><p>'.__('Unexpected error', 'analytics-spam-blocker').'</p></div>';
+			echo '<div id="message" class="error"><p>'.__('Unexpected error', 'analytics-spam-blocker').'</p></div>';
 		break;
 	}
 	
-	unset($arguments, $args);
+	unset($args);
 }
 
 /*-------------------------------------------------------------
@@ -420,6 +369,6 @@ function asb_nonce_error() {
 	echo '	<h2 style="text-align: center;">'.__('Oh no! Something went wrong!', 'analytics-spam-blocker').'</h2>';
 	echo '	<p style="text-align: center;">'.__('WordPress was unable to verify the authenticity of the url you have clicked. Verify if the url used is valid or log in via your browser.', 'analytics-spam-blocker').'</p>';
 	echo '	<p style="text-align: center;">'.__('If you have received the url you want to visit via email, you are probably being tricked!', 'analytics-spam-blocker').'</p>';
-	echo '	<p style="text-align: center;">'.__('Contact support if the issue persists:', 'analytics-spam-blocker').' <a href="https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker" title="AJdG Solutions Support" target="_blank">AJdG Solutions Support</a>.</p>';
+	echo '	<p style="text-align: center;">'.__('Contact support if the issue persists:', 'analytics-spam-blocker').' <a href="https://ajdg.solutions/support/?pk_campaign=spamblocker" title="AJdG Solutions Support" target="_blank">AJdG Solutions Support</a>.</p>';
 }
 ?>

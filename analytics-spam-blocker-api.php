@@ -1,12 +1,14 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2022 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
 *  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
+
+defined('ABSPATH') or die();
 
 /*-------------------------------------------------------------
  Name:      AJdG Solutions API Library
@@ -14,6 +16,9 @@
 ---------------------------------------------------------------
  Changelog:
 ---------------------------------------------------------------
+ Mar 18, 2022 - 3.0
+ * Now uses API3
+ 
  Dec/12/2018 - 2.0
  * Better security
  * Faster responses
@@ -23,30 +28,9 @@
  * Initial version
 -------------------------------------------------------------*/
 
-function asb_api_activate() {
-	if(wp_verify_nonce($_POST['asb_nonce_register'], 'asb_nonce_register')) {
-		asb_api_response('register');
-		asb_api_response('check');
-
-		asb_return('analytics-spam-blocker', 400);
-		exit;
-	} else {
-		asb_nonce_error();
-		exit;
-	}
-}
-
-function asb_api_deactivate() {
-	asb_api_response('unregister', true);
-}
-
-function asb_api_blocklist_update() {
-	asb_api_response('check');
-}
-
 function asb_report_submit() {
-	if(wp_verify_nonce($_POST['asb_nonce_report'],'asb_nonce_report')) {
-		$report['name'] = $report['email'] = $report['votes'] = $report['domain'] = '';
+	if(wp_verify_nonce($_POST['asb_nonce_report'], 'asb_nonce_report')) {
+		$report = array('name' => '', 'email' => '', 'votes' => '', 'domain' => '');
 		if(isset($_POST['asb_report_username'])) $report['name'] = $_POST['asb_report_username'];
 		if(isset($_POST['asb_report_email'])) $report['email'] = $_POST['asb_report_email'];
 		if(isset($_POST['asb_report_votes'])) $report['votes'] = $_POST['asb_report_votes'];
@@ -63,102 +47,65 @@ function asb_report_submit() {
 
 		// Process and response
 		if(strlen($report['name']) < 1 OR strlen($report['email']) < 1 OR strlen($report['domain']) < 1) {
-			asb_return('analytics-spam-blocker', 401); // Incomplete form
+			asb_return(400); // Incomplete form
 		} else if(!preg_match("/^([-a-z0-9]{2,253})\.([a-z\.]{2,63})$/", $report['domain'])) {
-			asb_return('analytics-spam-blocker', 403); // Invalid domain
+			asb_return(401); // Invalid domain
 		} else if(!preg_match("/^([a-z0-9_\.-]+)@([\da-z\.-]+)\.([a-z\.]{2,63})$/", $report['email'])) {
-			asb_return('analytics-spam-blocker', 404); // Invalid email
+			asb_return(402); // Invalid email
 		} else {
-			asb_api_response('report', false, $report);
-			asb_return('analytics-spam-blocker', 402);
+			$domains = get_option('ajdg_spamblocker_domains');	
+			$domains['updated'] = current_time('timestamp');
+			if(!in_array($report['domain'], $domains['domains'])) {
+				$domains['domains'][] = $report['domain'];
+			}
+			
+			update_option('ajdg_spamblocker_domains', $domains);
+
+			asb_edit_htaccess();
+			
+			asb_api_response($report);
 			exit;
 		}
 	} else {
-		adrotate_nonce_error();
+		asb_nonce_error();
 		exit;
 	}
 }
 
-function asb_api_response($request = '', $uninstall = false, $report = false) {
-
-	$now = current_time('timestamp');
-	$subscription = get_option('asb_subscription');
-
+function asb_api_response($report = false) {
 	if(!function_exists('get_plugins')) require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	$plugins = get_plugins();
 	$plugin_version = $plugins['analytics-spam-blocker/analytics-spam-blocker.php']['Version'];
 
-	$args = array('headers' => array('User-Agent' => 'Analytics Spam Blocker/'.$plugin_version.';' . get_option('siteurl')), 'sslverify' => false);
+	$user_instance = get_option('ajdg_spamblocker_user');
+	$request = array('slug' => "analytics-spam-blocker", 'instance' => (!empty($user_instance)) ? $user_instance : 'register',  'platform' => get_option('siteurl'), 'report' => $report, 'et' => microtime(true));
+	$args = array('headers' => array('Accept' => 'multipart/form-data'), 'body' => array('r' => serialize($request)), 'user-agent' => 'Analytics Spam Blocker/'.$plugin_version.';', 'sslverify' => false, 'timeout' => 5);
 
-	$instance = ($request == 'register') ? 'reg' : $subscription['instance'];
-	$auth = base64_encode($instance.':'.get_option('siteurl'));
+	$response = wp_remote_post('https://ajdg.solutions/api/spam-blocker/3/', $args);
 
-	if($request == 'register') { 
-		$do = '&do=reg';
-	} else if($request == 'unregister') {
-		$do = '&do=unreg';
-	} else if($request == 'check') {
-		$do = '&do=chk';
-	} else if($request == 'report') {
-		$report = base64_encode(serialize($report));
-		$do = '&do=rep&report='.$report;
-	} else { //Everything else
-		$do = '';
-	}
-	
-	$raw_response = wp_remote_get('https://ajdg.solutions/api/spam-blocker/2/?auth='.$auth.$do, $args);
+    if(!is_wp_error($response)) {
+		$data = json_decode($response['body'], 1);
 
-	if($uninstall) return;
-	
-    if(!is_wp_error($raw_response)) {	
-	    $response = json_decode($raw_response['body'], true);
-		$result['status'] = $response['status'];
-		
-	    if($result['status'] == "reg") { // Registration
-			$result['instance'] = (isset($response['instance'])) ? $response['instance'] : '';
-			$result['registered'] = $now;
+		if(empty($data['instance'])) $data['instance'] = 0;
+		if(empty($data['report_id'])) $data['report_id'] = 0;
+		if(empty($data['stats'])) $data['stats'] = array();
 
-			update_option('asb_subscription', $result);
-			update_option('asb_error', false);
+		update_option('ajdg_spamblocker_user', $data['instance']);
+		update_option('ajdg_spamblocker_stats', $data['stats']);
 
-			asb_schedule_updates();
-			unset($response, $result);
-
-			asb_return('analytics-spam-blocker', 200);
-			exit;
-	    } else if($result['status'] == "chk") { // Fetched new domains
-			$current = get_option('asb_domains');
-			$result['updated'] = (isset($response['updated'])) ? $response['updated'] : 0;
-			$result['domains'] = (isset($response['domains'])) ? $response['domains'] : $current['domains'];
-			$result['stats'] = (isset($response['stats'])) ? $response['stats'] : array('active_subscribers' => 'n/a', 'active_sites' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a');
-
-			// Maybe update htaccess
-			if($result['updated'] > $current['updated']) asb_edit_htaccess($result['domains']);
-
-			// Get stats
-			$stats = $result['stats'];
-			unset($result['stats']);
-
-			update_option('asb_domains', $result);
-			update_option('asb_stats', $stats);
-			update_option('asb_error', false);
-			unset($response, $current, $result, $stats);
-	    } else if($result['status'] == "rep") { // Reported domain
-			update_option('asb_error', false);
-			unset($response, $reports);
-
-			asb_return('analytics-spam-blocker', 201);
-			exit;
-		} else { // Everything else
-			$result['error'] = $response['error'].' ('.date_i18n(get_option('date_format')." H:i", $now).')';
-
-			update_option('asb_error', $result);
-			unset($response, $result);
+		if($data['report_id'] > 0) {
+			asb_return(200);
+		} else {
+			asb_return(201);
 		}
+		exit;
 	} else {
-		$result['status'] = $raw_response->get_error_code();
-		$result['error'] = $raw_response->get_error_message().' ('.date_i18n(get_option('date_format')." H:i", $now).')';
-		update_option('asb_error', $result);
+		asb_return(500, array('error' => $response['response']['code'].': '.$response['response']['message']));
+		exit;
 	}
+}
+
+function ajdg_api_stats_update() {
+	asb_api_response();
 }
 ?>

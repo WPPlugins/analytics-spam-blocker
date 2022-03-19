@@ -1,20 +1,27 @@
 === Analytics Spam Blocker ===
 Contributors: adegans
-Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, referral spam, antispam
-Donate link: https://www.arnan.me/donate.html
-Requires at least: 4.6
-Tested up to: 5.6
-Stable tag: 2.9.6
+Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, matomo, spam block, referral spam, referrer spam, antispam
+Donate link: https://ajdg.solutions/go/donate
+Requires at least: 4.9
+Tested up to: 5.9.2
+Stable tag: 3.0
 License: GPLv3
 
-This plugin blocks spam sites like semalt.com and buttons-for-website.com and hundreds more. Report new domains to block and get your analytics back!
+Prevent referrer spam from affecting your website analytics. Easily createa a local blocklist and report new domains to stay on top of the issue.
 
 == Description ==
-For any website or business owner, having Google Analytics and similar services are a vital tool to track your website's data. Unfortunately there are spam bots from many shady organizations that bounce off your website and give you false records in your analytics. Analytics Spam Blocker prevents those spam bots from ever reaching your website leaving your analytics untouched. Subscribe to our free API for regular updates of the blocklist. Stop those sites from affecting your website analytics today!
+For any website or business owner, having Google Analytics, Matomo Analytics and similar services are a vital tool to track your website performance. Unfortunately there are spam bots from many shady organizations that bounce off your website and give you false records in your analytics - This is called referral spam or more commonly referrer spam. Analytics Spam Blocker prevents referrer spam from ever reaching your website by blocking them at the server level leaving your analytics untouched. Easily report new domains you find to our free API for regular updates of the blocklist. Stop those sites from affecting anyones website analytics today!
 
-> Help make Analytics Spam Blocker better! Easily report referral spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
+> Help make Analytics Spam Blocker better and report referrer spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
+
+= 3.0 - 19 March, 2021 =
+* All new plugin, familiar dashboard
+* Local blocklists for immediate results
+* Report new domains easier than ever
+* Translation support
+* Now uses Api3
 
 = 2.9.6 - 25 January, 2021 =
 * Happy New Year
@@ -115,28 +122,28 @@ For any website or business owner, having Google Analytics and similar services 
 == Frequently Asked Questions ==
 
 = How does this work? =
-With the constantly updating blocklist, we are able to filter out the majority of these spam bots by marking them as spam in to your .htaccess file which prevents the spam bots from ever reaching your website.
+Analytics Spam Blocker adds a list of domains to be blocked to your .htaccess file. This list is regularly updated next to what you add yourself so you'll be able to filter out the majority of referrer spam very quickly.
 
 = Why do I need a subscription? =
-A subscription is optional. But with it's constant updates is a good way to keep your website statistics free of referral spam. This service is availale exclusively to plugin users.
+You don't, older versions required a free subscribtion though. Update to version 3 or newer to see the new system.
 
 = How does the list get updated? =
-We've developed a unique reporting system where you can easily report suspicious domains. If the domain gets reported a few times it will be included in the blocklist.
+I've developed a unique reporting system where you can easily report suspicious domains. If the domain gets reported a few times by different people it will be included in the blocklist.
 
 = Who manages the blocklist updates? =
-In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?pk_campaign=analytics_spam_blocker).
+In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?pk_campaign=spamblocker).
 
 = I need help with this plugin =
-Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=analytics_spam_blocker) or send a message through [Telegram]{https://t.me/arnandegans}.
+Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=spamblocker).
 
 = This is cool, do you have more plugins? =
-Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?pk_campaign=analytics_spam_blocker).
+Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?pk_campaign=spamblocker).
 
 == Installation ==
 1. Navigate to Plugins > Add New in your dashboard.
-2. Search for 'Analytics Spam Blocker' in the plugin database and click install.
-3. Activate the plugin when done.
-4. Navigate to Tools > Analytics Spam Blocker in your dashboard for settings and API access.
+2. Search for 'Arnan' in the plugin database and click install on the 'Analytics Spam Blocker' plugin.
+3. Once installed activate the plugin and you're ready to go.
+4. Navigate to Tools > Analytics Spam Blocker in your dashboard to make reports.
 
 == Screenshots ==
 

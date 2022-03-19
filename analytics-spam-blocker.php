@@ -1,25 +1,29 @@
 <?php
 /*
 Plugin Name: Analytics Spam Blocker
-Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?pk_campaign=analytics_spam_blocker
+Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?pk_campaign=spamblocker
 Author: Arnan de Gans
-Author URI: https://www.arnan.me/?pk_campaign=analytics_spam_blocker
-Description: This plugin blocks spam sites like semalt.com and buttons-for-website.com from reaching your website and affecting your Google Analytics statistics.
+Author URI: https://www.arnan.me/?pk_campaign=spamblocker
+Description: Prevent referrer spam from affecting your website analytics. Easily createa a local blocklist and report new domains to stay on top of the issue.
 Text Domain: analytics-spam-blocker
-Version: 2.9.6
+Version: 3.0
 License: GPLv3
 */
 
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2021 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2022 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
 *  liability that might arise from its use.
 ------------------------------------------------------------------------------------ */
 
-defined('ABSPATH') or die("ohnoes");
+defined('ABSPATH') or die();
+
+/*--- Version ---------------------------------------*/
+define("ASB_DATABASE", 1);
+/*-----------------------------------------------------------*/
 
 /*--- Load Files --------------------------------------------*/
 $plugin_folder = plugin_dir_path(__FILE__);
@@ -30,21 +34,21 @@ require_once($plugin_folder.'/analytics-spam-blocker-api.php');
 /*--- Core --------------------------------------------------*/
 register_activation_hook(__FILE__, 'asb_activate');
 register_deactivation_hook(__FILE__, 'asb_deactivate');
-add_action('asb_blocklist_update', 'asb_api_blocklist_update');
+add_action('ajdg_api_stats_update', 'ajdg_api_stats_update');
+load_plugin_textdomain('analytics-spam-blocker', false, 'analytics-spam-blocker/language');
 /*-----------------------------------------------------------*/
 
 /*--- Back end ----------------------------------------------*/
 if(is_admin()) {
 	asb_check_config();
 	/*--- Dashboard ---------------------------------------------*/
-	add_action('admin_menu', 'asb_dashboard_menu');
-	add_action("admin_print_styles", 'asb_dashboard_styles');
-	add_action('admin_notices', 'asb_notifications_dashboard');
-	add_action('upgrader_process_complete', 'asb_update_finished', 10, 2); // Clean up after updates
+	add_action('admin_menu', 'spamblocker_dashboard_menu');
+	add_action("admin_enqueue_scripts", 'spamblocker_dashboard_scripts');
+	add_action("admin_print_styles", 'spamblocker_dashboard_styles');
+	add_action('admin_notices', 'spamblocker_notifications_dashboard');
 	add_filter('plugin_action_links_' . plugin_basename( __FILE__ ), 'asb_action_links');
 	/*--- Actions -----------------------------------------------*/
 	if(isset($_POST['asb_report_submit'])) add_action('init', 'asb_report_submit');
-	if(isset($_POST['asb_register_site'])) add_action('init', 'asb_api_activate');
 }
 /*-----------------------------------------------------------*/
 
@@ -52,27 +56,26 @@ if(is_admin()) {
  Name:      asb_dashboard_menu
  Purpose:   Add pages to admin menus
 -------------------------------------------------------------*/
-function asb_dashboard_menu() {
+function spamblocker_dashboard_menu() {
 	$asb_tools = '';
-	$asb_tools = add_management_page('Analytics Spam Blocker', 'Analytics Spam Blocker', 'manage_options', 'analytics-spam-blocker', 'asb_info');
+	$asb_tools = add_management_page(__('Analytics Spam Blocker', 'analytics-spam-blocker'), __('Analytics Spam Blocker', 'analytics-spam-blocker'), 'manage_options', 'analytics-spam-blocker', 'spamblocker_dashboard');
 	
 	// Add help tabs
-	add_action('load-'.$asb_tools, 'asb_help_info');
+	add_action('load-'.$asb_tools, 'spamblocker_help_info');
 }
 
 /*-------------------------------------------------------------
  Name:      asb_info
  Purpose:   Admin general info page
 -------------------------------------------------------------*/
-function asb_info() {
-	$status = $do = '';
-	if(isset($_GET['status'])) $status = esc_attr($_GET['status']);
-	if(isset($_GET['do'])) $do = esc_attr($_GET['do']);
+function spamblocker_dashboard() {
+	$status = $action = '';
+	$status = (isset($_GET['status'])) ? esc_attr($_GET['status']) : '';
+	$action = (isset($_GET['action'])) ? esc_attr($_GET['action']) : '';
 
 	$current_user = wp_get_current_user();
 	
-	if($do == 'check') asb_api_response('check');
-	if($do == 'schedule') asb_schedule_updates();
+	if($action == 'update-db') asb_check_upgrade();
 	?>
 
 	<div class="wrap">
