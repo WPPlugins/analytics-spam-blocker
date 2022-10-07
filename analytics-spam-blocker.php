@@ -1,12 +1,12 @@
 <?php
 /*
 Plugin Name: Analytics Spam Blocker
-Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?pk_campaign=spamblocker
+Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?mtm_campaign=spamblocker
 Author: Arnan de Gans
-Author URI: https://www.arnan.me/?pk_campaign=spamblocker
+Author URI: https://www.arnan.me/?mtm_campaign=spamblocker
 Description: Prevent referrer spam from affecting your website analytics. Easily createa a local blocklist and report new domains to stay on top of the issue.
 Text Domain: analytics-spam-blocker
-Version: 3.0
+Version: 3.0.1
 License: GPLv3
 */
 

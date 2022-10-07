@@ -65,36 +65,36 @@ $stats = get_option('ajdg_spamblocker_stats');
 
 
 					<p><strong>More plugins and services</strong></p>
-					<p>Check out these and more services in more details on my website. I also make more plugins. If you like Analytics Spam Blocker - Maybe you like some of those as well. Take a look at the <a href="https://ajdg.solutions/plugins/?pk_campaign=spamblocker" target="_blank">plugins</a> and overall <a href="https://ajdg.solutions/pricing/?pk_campaign=spamblocker" target="_blank">pricing</a> page for more.</p>
+					<p>Check out these and more services in more details on my website. I also make more plugins. If you like Analytics Spam Blocker - Maybe you like some of those as well. Take a look at the <a href="https://ajdg.solutions/plugins/?mtm_campaign=spamblocker" target="_blank">plugins</a> and overall <a href="https://ajdg.solutions/pricing/?mtm_campaign=spamblocker" target="_blank">pricing</a> page for more.</p>
 
 					<table width="100%">
 						<tr>
 							<td width="33%">
 								<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
-									<a href="https://ajdg.solutions/product/adrotate-pro-single/?pk_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/monetize-your-site.jpg", __FILE__); ?>" alt="AdRotate Professional" width="228" height="120"></div></a>
-									<a href="https://ajdg.solutions/product/adrotate-pro-single/?pk_campaign=spamblocker" target="_blank"><div class="title">AdRotate Professional</div></a>
+									<a href="https://ajdg.solutions/product/adrotate-pro-single/?mtm_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/monetize-your-site.jpg", __FILE__); ?>" alt="AdRotate Professional" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/adrotate-pro-single/?mtm_campaign=spamblocker" target="_blank"><div class="title">AdRotate Professional</div></a>
 									<div class="sub_title">WordPress Plugin</div>
-									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/adrotate-pro-single/?pk_campaign=spamblocker" target="_blank">Get a license</a></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/adrotate-pro-single/?mtm_campaign=spamblocker" target="_blank">Get a license</a></div>
 									<hr>
 									<div class="description">Run successful advertisement campaigns on your WordPress website within minutes.</div>
 								</div>							
 							</td>
 							<td width="33%">
 								<div class="ajdg-sales-widget" style="display: inline-block; margin-right:2%;">
-									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?pk_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/wordpress-maintenance.jpg", __FILE__); ?>" alt="WordPress Maintenance" width="228" height="120"></div></a>
-									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?pk_campaign=spamblocker" target="_blank"><div class="title">WP Maintenance</div></a>
+									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?mtm_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/wordpress-maintenance.jpg", __FILE__); ?>" alt="WordPress Maintenance" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?mtm_campaign=spamblocker" target="_blank"><div class="title">WP Maintenance</div></a>
 									<div class="sub_title">Professional service</div>
-									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?pk_campaign=spamblocker" target="_blank">Order now</a></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/wordpress-maintenance-and-updates/?mtm_campaign=spamblocker" target="_blank">Order now</a></div>
 									<hr>								
 									<div class="description">Get a checkup for your website and all the latest updates for WordPress and plugins.</div>
 								</div>
 							</td>
 							<td>
 								<div class="ajdg-sales-widget" style="display: inline-block;">
-									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?pk_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/single-page-checkout.jpg", __FILE__); ?>" alt="WooCommerce Single Page Checkout" width="228" height="120"></div></a>
-									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?pk_campaign=spamblocker" target="_blank"><div class="title">Single Page Checkout</div></a>
+									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?mtm_campaign=spamblocker" target="_blank"><div class="header"><img src="<?php echo plugins_url("/images/offers/single-page-checkout.jpg", __FILE__); ?>" alt="WooCommerce Single Page Checkout" width="228" height="120"></div></a>
+									<a href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?mtm_campaign=spamblocker" target="_blank"><div class="title">Single Page Checkout</div></a>
 									<div class="sub_title">WooCommerce Plugin</div>
-									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?pk_campaign=spamblocker" target="_blank">View product page</a></div>
+									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/product/woocommerce-single-page-checkout/?mtm_campaign=spamblocker" target="_blank">View product page</a></div>
 									<hr>
 									<div class="description">Merge your cart and checkout pages into one single page in seconds in WooCommerce.</div>
 								</div>

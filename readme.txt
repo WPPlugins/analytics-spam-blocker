@@ -4,7 +4,7 @@ Tags: analytics spam, analytics, spam, analytics block, block google spam, googl
 Donate link: https://ajdg.solutions/go/donate
 Requires at least: 4.9
 Tested up to: 5.9.2
-Stable tag: 3.0
+Stable tag: 3.0.1
 License: GPLv3
 
 Prevent referrer spam from affecting your website analytics. Easily createa a local blocklist and report new domains to stay on top of the issue.
@@ -16,7 +16,11 @@ For any website or business owner, having Google Analytics, Matomo Analytics and
 
 == Changelog ==
 
-= 3.0 - 19 March, 2021 =
+= 3.0.1 - 7 October, 2022 =
+* Added 5 new domains to blocklist following user reports
+* Updated support links
+
+= 3.0 - 19 March, 2022 =
 * All new plugin, familiar dashboard
 * Local blocklists for immediate results
 * Report new domains easier than ever
@@ -131,13 +135,13 @@ You don't, older versions required a free subscribtion though. Update to version
 I've developed a unique reporting system where you can easily report suspicious domains. If the domain gets reported a few times by different people it will be included in the blocklist.
 
 = Who manages the blocklist updates? =
-In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?pk_campaign=spamblocker).
+In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?mtm_campaign=spamblocker).
 
 = I need help with this plugin =
-Check out my [Support Forum](https://ajdg.solutions/forums/forum/wordpress-plugins/?pk_campaign=spamblocker).
+Check out the [Support Forum](https://wordpress.org/support/plugin/analytics-spam-blocker/).
 
 = This is cool, do you have more plugins? =
-Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?pk_campaign=spamblocker).
+Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?mtm_campaign=spamblocker).
 
 == Installation ==
 1. Navigate to Plugins > Add New in your dashboard.
