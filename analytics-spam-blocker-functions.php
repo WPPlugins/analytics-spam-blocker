@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2022 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2023 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
@@ -289,9 +289,10 @@ function spamblocker_help_info() {
  Since:		2.7.1
 -------------------------------------------------------------*/
 function asb_action_links($links) {
-	$links['asb-settings'] = sprintf('<a href="%s">%s</a>', 'tools.php?page=analytics-spam-blocker', 'Settings');
-	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://wordpress.org/support/plugin/analytics-spam-blocker/', 'Support');
-	$links['asb-ajdg'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/?mtm_campaign=spamblocker&mtm_kwd=action-links', 'ajdg.solutions');
+	$links['asb-settings'] = sprintf('<a href="%s">%s</a>', admin_url('tools.php?page=analytics-spam-blocker'), 'Settings');
+	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/?mtm_campaign=spamblocker', 'AJdG Support');
+	$links['asb-morehelp'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://wordpress.org/support/plugin/analytics-spam-blocker/', 'WP Support');
+	$links['asb-plugins'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/plugins/?mtm_campaign=spamblocker', 'More plugins');
 
 	return $links;
 }

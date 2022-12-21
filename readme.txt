@@ -3,8 +3,8 @@ Contributors: adegans
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, matomo, spam block, referral spam, referrer spam, antispam
 Donate link: https://ajdg.solutions/go/donate
 Requires at least: 4.9
-Tested up to: 5.9.2
-Stable tag: 3.0.1
+Tested up to: 6.1.1
+Stable tag: 3.0.2
 License: GPLv3
 
 Prevent referrer spam from affecting your website analytics. Easily createa a local blocklist and report new domains to stay on top of the issue.
@@ -15,6 +15,10 @@ For any website or business owner, having Google Analytics, Matomo Analytics and
 > Help make Analytics Spam Blocker better and report referrer spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
+
+= 3.0.2 - 21 December, 2022 =
+* Fixed compatibility info
+* Fixed support links
 
 = 3.0.1 - 7 October, 2022 =
 * Added 5 new domains to blocklist following user reports
