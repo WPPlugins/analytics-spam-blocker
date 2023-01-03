@@ -1,73 +1,20 @@
 === Analytics Spam Blocker ===
 Contributors: adegans
-Stable tag: 4.2.0.1
-Tested up to: 7.1
-Requires PHP: 8.0
-Requires at least: 5.8
+Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, matomo, spam block, referral spam, referrer spam, antispam
+Donate link: https://ajdg.solutions/go/donate
+Requires at least: 4.9
+Tested up to: 6.1.1
+Stable tag: 3.0.3
 License: GPLv3
-Tags: analytics, spam, referral spam, referrer spam, antispam
-Donate link: https://www.arnan.me/donate/
 
-Prevent referrer spam from affecting your website analytics. Easily create a blocklist and receive new domains weekly to stay on top of the issue.
+Prevent referrer spam from affecting your website analytics. Easily create a local blocklist and report new domains to stay on top of the issue.
 
 == Description ==
-Installing **Analytics Spam Blocker** is almost a must-have for any WordPress or ClassicPress website that collects visitor analytics with something like Matomo Analytics, Google Analytics or similar services. Accurate analytics are often a vital tool to track your website's performance or just to see how many visitors you get.
+For any website or business owner, having Google Analytics, Matomo Analytics and similar services are a vital tool to track your website performance. Unfortunately there are spam bots from many shady organizations that bounce off your website and give you false records in your analytics - This is called referral spam or more commonly referrer spam. Analytics Spam Blocker prevents referrer spam from ever reaching your website by blocking them at the server level leaving your analytics untouched. Easily report new domains you find to our free API for regular updates of the blocklist. Stop those sites from affecting anyones website analytics today!
 
-Unfortunately there are lots of spambots from every shady corner of the internet that bounce off your website and give you false records in your analytics - This is called 'referral spam' or 'referrer spam'.
-
-**Analytics Spam Blocker** helps prevent this kind of spam from ever reaching your website by blocking them at the server level leaving your analytics untouched.
-
-With **Analytics Spam Blocker** you can easily add new domains that you find and you'll receive weekly updates in the background with new domains as well. Stop those sites from affecting your website analytics today!
+> Help make Analytics Spam Blocker better and report referrer spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
-
-= 4.2.0.1 - November 26, 2025 =
-* update - Compatibility information
-
-= 4.2 - December 26, 2025 =
-* Added - Support for updates through GooseUp
-* Added - Meta links
-* Removed - Action links
-* Change - i18n is now in the 'languages' folder
-
-= 4.1 - October 31, 2025 =
-* fix - Translation domain not defined correctly
-* change - Dashboard tweaks
-* update - Action links
-* i18n - Added missing translation strings
-
-= 4.0.2 - March 4, 2025 =
-* [change] Updated compatibility information
-* [change] Updated action links
-
-= 4.0.1 - December 17, 2024 =
-* [change] Updated compatibility information
-* [change] Updated copyright notices
-
-= 4.0 - June 21, 2024 =
-* [new] Referral spam list from Matomo
-* [new] Weekly update referrel spam list from Matomo
-* [new] Check if domain already is blocked
-* [change] Code cleanup
-* [removed] Spamblocker API reporting
-
-= 3.2 - 21 April, 2024 =
-* Added 10 more domains to the default blocklist based on user reports
-* Fixed Dashboard typos
-* Updated API requests
-
-= 3.1.2 - 17 April, 2023 =
-* Added 3 more domains to the default blocklist based on user reports
-
-= 3.1.1 - 5 February, 2023 =
-* Typos in the dashboard
-* Updated translation file
-
-= 3.1 - 31 January, 2023 =
-* Updated dashboard sections
-* Updated support links
-* Removed help tabs
-* Removed unused icons
 
 = 3.0.3 - 2 January, 2023 =
 * Updated dashboard sections
@@ -190,17 +137,20 @@ With **Analytics Spam Blocker** you can easily add new domains that you find and
 = How does this work? =
 Analytics Spam Blocker adds a list of domains to be blocked to your .htaccess file. This list is regularly updated next to what you add yourself so you'll be able to filter out the majority of referrer spam very quickly.
 
+= Why do I need a subscription? =
+You don't, older versions required a free subscribtion though. Update to version 3 or newer to see the new system.
+
 = How does the list get updated? =
-Matomo Analytics publishes a list of domains to be blocked. Analytics Spam Blocker downloads this list weekly and adds it to your blocklist.
+I've developed a unique reporting system where you can easily report suspicious domains. If the domain gets reported a few times by different people it will be included in the blocklist.
 
 = Who manages the blocklist updates? =
-In a way, you do. But the majority of domains are community managed and published by Matomo Analytics through Github.
+In a way, you do. By reporting new domains. However the system is mostly automated after you send your report. The blocklist service is governed and provided by [Arnan de Gans](https://ajdg.solutions/?mtm_campaign=spamblocker).
 
 = I need help with this plugin =
-Check out my [Support system](https://support.ajdg.net/knowledgebase.php)
+Check out the [Support Forum](https://wordpress.org/support/plugin/analytics-spam-blocker/).
 
 = This is cool, do you have more plugins? =
-Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/)
+Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/?mtm_campaign=spamblocker).
 
 == Installation ==
 1. Navigate to Plugins > Add New in your dashboard.
@@ -210,4 +160,6 @@ Yep, check out my website [AJdG Solutions](https://ajdg.solutions/plugins/)
 
 == Screenshots ==
 
-1. Dashboard
+1. Reporting tool
+2. Subscription banner
+3. Plugin status
