@@ -39,6 +39,7 @@ function asb_activate() {
 	add_option('ajdg_spamblocker_version', ASB_DATABASE);
 	add_option('ajdg_spamblocker_domains', array('updated' => 0, 'domain_count' => 0, 'domains' => array()));
 	add_option('ajdg_spamblocker_stats', array('active_subscribers' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
+	add_option('ajdg_spamblocker_updates', 'Y');
 	update_option('ajdg_spamblocker_hide_review', current_time('timestamp'));
 	update_option('ajdg_spamblocker_hide_birthday', current_time('timestamp'));
 
@@ -50,7 +51,7 @@ function asb_activate() {
 		asb_edit_htaccess();
 	} else {
 		// Not writable
-		wp_die('Analytics Spam Blocker can not add the referral spam rules to your .htaccess file. Make sure it is writable. Contact your hosting provider if you are not sure how to resolve this issue.<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.'); 
+		wp_die('Analytics Spam Blocker can not add the referral spam rules to your .htaccess file. Make sure it is writable. Contact your hosting provider if you are not sure how to resolve this issue.<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.');
 	}
 }
 
@@ -65,6 +66,8 @@ function asb_deactivate() {
 	delete_option('ajdg_spamblocker_stats');
 	delete_option('ajdg_spamblocker_hide_review');
 	delete_option('ajdg_spamblocker_hide_birthday');
+	delete_option('ajdg_spamblocker_updates');
+	delete_option('ajdg_activate_analytics-spam-blocker'); // Must match slug
 
 	wp_clear_scheduled_hook('ajdg_api_stats_update');
 
@@ -92,16 +95,16 @@ function asb_check_config() {
 
 	$user = get_option('ajdg_spamblocker_user');
 	if(!$user) update_option('ajdg_spamblocker_user', '');
-	
+
 	$domains = get_option('ajdg_spamblocker_domains');
 	if(!$domains) update_option('ajdg_spamblocker_domains', array('updated' => 0, 'domain_count' => 0, 'domains' => array()));
-	
+
 	$stats = get_option('ajdg_spamblocker_stats');
 	if(!$stats) update_option('ajdg_spamblocker_stats', array('active_subscribers' => 'n/a', 'reported_sites' => 'n/a', 'reports_submitted' => 'n/a', 'reports_user' => 'n/a'));
-	
+
 	$review = get_option('ajdg_spamblocker_hide_review');
 	if(!$review) update_option('ajdg_spamblocker_hide_review', $two_days);
-	
+
 	$birthday = get_option('ajdg_spamblocker_hide_birthday');
 	if(!$birthday) update_option('ajdg_spamblocker_hide_birthday', current_time('timestamp'));
 }
@@ -109,18 +112,32 @@ function asb_check_config() {
 /*-------------------------------------------------------------
  Name:      asb_check_upgrade
  Purpose:   Checks if the plugin needs to upgrade stuff
- Since:		3.0
 -------------------------------------------------------------*/
-function asb_check_upgrade() {	
-	if(version_compare(PHP_VERSION, '5.6.0', '<') == -1) { 
+function asb_check_upgrade() {
+	if(version_compare(PHP_VERSION, '5.6.0', '<') == -1) {
 		deactivate_plugins(plugin_basename('analytics-spam-blocker/analytics-spam-blocker.php'));
-		wp_die('Analytics Spam Blocker 3.0 and newer requires PHP 5.6 or higher. Your server reports version '.PHP_VERSION.'. Contact your hosting provider about upgrading your server!<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.'); 
+		wp_die('Analytics Spam Blocker 3.0 and newer requires PHP 5.6 or higher. Your server reports version '.PHP_VERSION.'. Contact your hosting provider about upgrading your server!<br /><a href="'. get_option('siteurl').'/wp-admin/plugins.php">Back to dashboard</a>.');
 	} else {
 		$asb_version = get_option('ajdg_spamblocker_version', 0);
 		if($asb_version < ASB_DATABASE) {
 			asb_edit_htaccess();
 			update_option('ajdg_spamblocker_version', ASB_DATABASE);
 		}
+	}
+}
+
+/*-------------------------------------------------------------
+ Name:      asb_updates
+ Purpose:   Switches between update servers
+-------------------------------------------------------------*/
+function asb_updates() {
+	$update_server = get_option("ajdg_spamblocker_updates", "Y");
+
+	if($update_server == 'N') {
+		update_option('ajdg_spamblocker_updates', 'Y');
+	}
+	if($update_server == 'Y') {
+		update_option('ajdg_spamblocker_updates', 'N');
 	}
 }
 
@@ -146,7 +163,7 @@ function asb_domain_list() {
 function asb_edit_htaccess() {
 	if(file_exists(ABSPATH.'.htaccess')){
 		$file_content = $new_content = array();
-		
+
 		// Create domain array
 		$standard_domains = asb_domain_list();
 		$custom_domains = get_option('ajdg_spamblocker_domains', array());
@@ -155,23 +172,23 @@ function asb_edit_htaccess() {
 		// Update domain count
 		$custom_domains['domain_count'] = count($rules);
 		update_option('ajdg_spamblocker_domains', $custom_domains);
-	
+
 		// Remove current rules
 		asb_clean_htaccess('# Analytics Spam Blocker - Start', '# Analytics Spam Blocker - End');
 
 		$new_content[] = "\n\n# Analytics Spam Blocker - Start\n";
 		foreach($rules as $rule) {
 			$new_content[] = "SetEnvIfNoCase Referer $rule spambot=yes\n";
-		}	
+		}
 		$new_content[] = "Order allow,deny\n";
 		$new_content[] = "Allow from all\n";
 		$new_content[] = "Deny from env=spambot\n";
 		$new_content[] = "# Analytics Spam Blocker - End\n";
 
 		// Read current file without rules
-		$file_content = file(ABSPATH.'.htaccess');			
+		$file_content = file(ABSPATH.'.htaccess');
 		$file_content = array_merge($file_content, $new_content);
-	
+
 		// Write new rules
 		$fp = fopen(ABSPATH.'.htaccess', 'w');
 		foreach($file_content as $line){
@@ -196,7 +213,7 @@ function asb_clean_htaccess($start, $end) {
 
 		$clean_content = str_replace($delete_old, '', $file_content); // Remove current/old rules
 		$clean_content = trim($clean_content, " \t\n\r"); // Remove stray crap at the end of the file
-		
+
 		$fp = fopen(ABSPATH.'.htaccess', 'w');
 		fwrite($fp, $clean_content);
 		fclose($fp);
@@ -260,37 +277,12 @@ function spamblocker_notifications_dashboard() {
 }
 
 /*-------------------------------------------------------------
- Name:      asb_help_info
- Purpose:   Help tab on all pages
- Since:		2.5
--------------------------------------------------------------*/
-function spamblocker_help_info() {
-    $screen = get_current_screen();
-
-    $screen->add_help_tab(array(
-        'id' => 'ajdg_spamblocker_reports',
-        'title' => __('Why report spam'),
-        'content' => '<h4>Why report Referral Spam?</h4>'.
-        	'<p>We all want accurate and true analytics for our websites. With the growing trend of Analytics Referral Spam monitoring analytics can be a cumbersome and misleading affair. Analytics dashboards such as those from Google Analytics are increasingly irrelevant if you do not counter against spam domains showing up in your referrals. Your reports are important to combat referral spam!</p>'.
-        	'<h4>What happens to reported domains?</h4>'.
-        	'<p>Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.</p>'
-	));
-    $screen->add_help_tab(array(
-        'id' => 'ajdg_spamblocker_thanks',
-        'title' => 'Thank You',
-        'content' => '<h4>Thank you for using Analytics Spam Blocker</h4><p>Analytics Spam Blocker is growing to be a popular WordPress plugins for protecting your website. Analytics Spam Blocker wouldn\'t be possible without your support and my life wouldn\'t be what it is today without your help.</p><p><em>- Arnan</em></p>'.
-        '<p><strong>Business:</strong> <a href="https://ajdg.solutions/?mtm_campaign=spamblocker" target="_blank">ajdg.solutions website</a> and <a href="https://t.me/ajdgsolutions/" target="_blank">Telegram Channel</a>.<br />'.
-        '<strong>Personal:</strong> <a href="https://www.arnan.me/?mtm_campaign=spamblocker" target="_blank">arnan.me website</a> and <a href="https://t.me/arnandegans/" target="_blank">Telegram</a>.</p>'
-	));
-}
-
-/*-------------------------------------------------------------
  Name:      asb_action_links
  Since:		2.7.1
 -------------------------------------------------------------*/
 function asb_action_links($links) {
 	$links['asb-settings'] = sprintf('<a href="%s">%s</a>', admin_url('tools.php?page=analytics-spam-blocker'), 'Settings');
-	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/analytics-spam-blocker/?mtm_campaign=spamblocker', 'AJdG Support');
+	$links['asb-help'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/forums/forum/analytics-spam-blocker/?mtm_campaign=spamblocker', 'Support');
 	$links['asb-plugins'] = sprintf('<a href="%s" target="_blank">%s</a>', 'https://ajdg.solutions/plugins/?mtm_campaign=spamblocker', 'More plugins');
 
 	return $links;
@@ -339,11 +331,11 @@ function asb_status($status, $args = null) {
 		case '400' :
 			echo '<div id="message" class="error"><p>'.__('Your name, email address and a referral domain name are required. Please try again.', 'analytics-spam-blocker').'</p></div>';
 		break;
-		
+
 		case '401' :
 			echo '<div id="message" class="error"><p>'.__('The domain you are trying to report is not valid. Please try again.', 'analytics-spam-blocker').'</p></div>';
 		break;
-		
+
 		case '402' :
 			echo '<div id="message" class="error"><p>'.__('Please use your valid email address', 'analytics-spam-blocker').'</p></div>';
 		break;
@@ -356,7 +348,7 @@ function asb_status($status, $args = null) {
 			echo '<div id="message" class="error"><p>'.__('Unexpected error', 'analytics-spam-blocker').'</p></div>';
 		break;
 	}
-	
+
 	unset($args);
 }
 

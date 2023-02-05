@@ -1,20 +1,26 @@
 === Analytics Spam Blocker ===
 Contributors: adegans
 Tags: analytics spam, analytics, spam, analytics block, block google spam, google spam, matomo, spam block, referral spam, referrer spam, antispam
-Donate link: https://ajdg.solutions/go/donate
+Donate link: https://www.arnan.me/donate.html
 Requires at least: 4.9
 Tested up to: 6.1.1
-Stable tag: 3.0.3
+Stable tag: 3.1
 License: GPLv3
 
 Prevent referrer spam from affecting your website analytics. Easily create a local blocklist and report new domains to stay on top of the issue.
 
 == Description ==
-For any website or business owner, having Google Analytics, Matomo Analytics and similar services are a vital tool to track your website performance. Unfortunately there are spam bots from many shady organizations that bounce off your website and give you false records in your analytics - This is called referral spam or more commonly referrer spam. Analytics Spam Blocker prevents referrer spam from ever reaching your website by blocking them at the server level leaving your analytics untouched. Easily report new domains you find to our free API for regular updates of the blocklist. Stop those sites from affecting anyones website analytics today!
+For any website or business owner, having Matomo Analytics, Google Analytics and similar services are a vital tool to track your website performance. Unfortunately there are spam bots from many shady organizations that bounce off your website and give you false records in your analytics - This is called referral spam or more commonly referrer spam. Analytics Spam Blocker prevents referrer spam from ever reaching your website by blocking them at the server level leaving your analytics untouched. Easily report new domains you find to our free API for regular updates of the blocklist. Stop those sites from affecting anyones website analytics today!
 
 > Help make Analytics Spam Blocker better and report referrer spam domains via the reporting tool in Analytics Spam Blocker, you can access the dashboard page in the Tools menu of the WordPress dashboard.
 
 == Changelog ==
+
+= 3.1 - 31 January, 2023 =
+* Updated dashboard sections
+* Updated support links
+* Removed help tabs
+* Removed unused icons
 
 = 3.0.3 - 2 January, 2023 =
 * Updated dashboard sections

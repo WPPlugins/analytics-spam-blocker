@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Analytics Spam Blocker\n"
-"POT-Creation-Date: 2023-01-02 20:02-0700\n"
+"POT-Creation-Date: 2023-02-04 16:35-0700\n"
 "PO-Revision-Date: 2023-01-02 19:56-0700\n"
 "Last-Translator: Arnan de Gans <support@ajdg.solutions>\n"
 "Language-Team: Arnan de Gans <support@ajdg.solutions>\n"
@@ -153,94 +153,147 @@ msgid ""
 "you can expect to find referrer spam there."
 msgstr ""
 
+#: analytics-spam-blocker-dashboard.php:86
+msgid "What happens to reported domains?"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:87
+msgid ""
+"Analytics Spam Blocker has a unique system to report referral spam straight "
+"from your dashboard. This makes it really easy to report and get rid of "
+"referral spam domains. Simply enter the domain name, indicate how sure you "
+"are of the domain being spam and click report. After a few people report the "
+"domain it will be distributed to all users of Analytics Spam Blocker every "
+"24 hours."
+msgstr ""
+
 #. Plugin Name of the plugin/theme
-#: analytics-spam-blocker-dashboard.php:92 analytics-spam-blocker.php:62
-#: analytics-spam-blocker.php:83
+#: analytics-spam-blocker-dashboard.php:95 analytics-spam-blocker.php:76
+#: analytics-spam-blocker.php:95
 msgid "Analytics Spam Blocker"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:95
+#: analytics-spam-blocker-dashboard.php:98
 msgid "Get help with Analytics Spam Blocker"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:96
+#: analytics-spam-blocker-dashboard.php:99
 msgid ""
 "If you have any questions about using Analytics Spam Blocker please post it "
-"on my support forum. Always happy to help!"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:98
-msgid "AJdG Solutions support forum"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:98
-msgid "Forum on wordpress.org"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:100
-msgid "Support Analytics Spam Blocker"
+"on the support forum. The quickest way is on the AJdG Solutions forum. "
+"Always happy to help!"
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:101
+msgid "AJdG Solutions support forum"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:101
+msgid "Forum on wordpress.org"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:103
+msgid "Support Analytics Spam Blocker"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:104
 msgid ""
 "Consider writing a review or making a donation if you like the plugin or if "
 "you find the plugin useful. Thanks for your support!"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:103
-msgid "Support me through Paypal"
+#: analytics-spam-blocker-dashboard.php:106
+msgid "Support me with a token of thanks"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:103
-msgid "Support my work through Paypal"
+#: analytics-spam-blocker-dashboard.php:106
+msgid "Gift a token of thanks"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:103
+#: analytics-spam-blocker-dashboard.php:106
 msgid "Write review on wordpress.org"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:134
+#: analytics-spam-blocker-dashboard.php:121
+msgid ""
+"Run successful advertisement campaigns on your WordPress website within "
+"minutes."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:131
+msgid ""
+"Get a checkup for your website and all the latest updates for WordPress and "
+"plugins."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:137
 msgid "All my plugins"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:135
+#: analytics-spam-blocker-dashboard.php:138
 msgid "WordPress and ClassicPress"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:138
+#: analytics-spam-blocker-dashboard.php:141
 msgid ""
 "Plugins for WordPres, ClassicPress, WooCommerce, Classic Commerce and "
 "bbPress."
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:147
+msgid "Updates"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:150
+msgid "active"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:150
+msgid "not active"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:152
+msgid "Plugin updates via AJdG.Solutions:"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:153
+msgid ""
+"Analytics Spam Blocker by default gets updates from AJdG Solutions. "
+"Alternatively you can switch to the WordPress servers."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:158
 msgid "News & Updates"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:81
+#: analytics-spam-blocker-dashboard.php:160
+msgid "Subscribe via RSS feed"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:160
+msgid "No account required!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:84
 msgid "Your .htaccess file is not writable!"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:272
-msgid "Why report spam"
-msgstr ""
-
-#: analytics-spam-blocker-functions.php:327
+#: analytics-spam-blocker-functions.php:319
 msgid "Thank you for your report!!"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:327
+#: analytics-spam-blocker-functions.php:319
 msgid ""
 "The domain has been added to your custom block list. When the domain gets a "
 "few reports it will be included in the standard blocklist so everyone will "
 "benefit from your efforts."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:334
+#: analytics-spam-blocker-functions.php:326
 msgid "Report received!!"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:334
+#: analytics-spam-blocker-functions.php:326
 msgid ""
 "The report has been received but did not meet the criteria for submission. "
 "Commonly this happens if a invalid domainname was submitted or information "
@@ -248,45 +301,45 @@ msgid ""
 "issue persists."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:340
+#: analytics-spam-blocker-functions.php:332
 msgid ""
 "Your name, email address and a referral domain name are required. Please try "
 "again."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:344
+#: analytics-spam-blocker-functions.php:336
 msgid "The domain you are trying to report is not valid. Please try again."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:348
+#: analytics-spam-blocker-functions.php:340
 msgid "Please use your valid email address"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:352
+#: analytics-spam-blocker-functions.php:344
 msgid "The server responded with an error."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:356
+#: analytics-spam-blocker-functions.php:348
 msgid "Unexpected error"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:369
+#: analytics-spam-blocker-functions.php:361
 msgid "Oh no! Something went wrong!"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:370
+#: analytics-spam-blocker-functions.php:362
 msgid ""
 "WordPress was unable to verify the authenticity of the url you have clicked. "
 "Verify if the url used is valid or log in via your browser."
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:371
+#: analytics-spam-blocker-functions.php:363
 msgid ""
 "If you have received the url you want to visit via email, you are probably "
 "being tricked!"
 msgstr ""
 
-#: analytics-spam-blocker-functions.php:372
+#: analytics-spam-blocker-functions.php:364
 msgid "Contact support if the issue persists:"
 msgstr ""
 
