@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Analytics Spam Blocker\n"
-"POT-Creation-Date: 2023-02-04 16:35-0700\n"
+"POT-Creation-Date: 2023-02-05 17:01-0700\n"
 "PO-Revision-Date: 2023-01-02 19:56-0700\n"
 "Last-Translator: Arnan de Gans <support@ajdg.solutions>\n"
 "Language-Team: Arnan de Gans <support@ajdg.solutions>\n"
@@ -163,13 +163,13 @@ msgid ""
 "from your dashboard. This makes it really easy to report and get rid of "
 "referral spam domains. Simply enter the domain name, indicate how sure you "
 "are of the domain being spam and click report. After a few people report the "
-"domain it will be distributed to all users of Analytics Spam Blocker every "
-"24 hours."
+"domain it will be distributed to all users of Analytics Spam Blocker in the "
+"next update."
 msgstr ""
 
 #. Plugin Name of the plugin/theme
-#: analytics-spam-blocker-dashboard.php:95 analytics-spam-blocker.php:76
-#: analytics-spam-blocker.php:95
+#: analytics-spam-blocker-dashboard.php:95 analytics-spam-blocker.php:61
+#: analytics-spam-blocker.php:80
 msgid "Analytics Spam Blocker"
 msgstr ""
 
@@ -240,37 +240,15 @@ msgid ""
 "bbPress."
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:147
-msgid "Updates"
-msgstr ""
-
 #: analytics-spam-blocker-dashboard.php:150
-msgid "active"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:150
-msgid "not active"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:152
-msgid "Plugin updates via AJdG.Solutions:"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:153
-msgid ""
-"Analytics Spam Blocker by default gets updates from AJdG Solutions. "
-"Alternatively you can switch to the WordPress servers."
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:158
 msgid "News & Updates"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:160
+#: analytics-spam-blocker-dashboard.php:152
 msgid "Subscribe via RSS feed"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:160
+#: analytics-spam-blocker-dashboard.php:152
 msgid "No account required!"
 msgstr ""
 
@@ -351,7 +329,7 @@ msgstr ""
 
 #. Description of the plugin/theme
 msgid ""
-"Prevent referrer spam from affecting your website analytics. Easily create a "
+"Stop referrer spam from affecting your website analytics. Easily create a "
 "local blocklist and report new domains to stay on top of the issue."
 msgstr ""
 

@@ -84,7 +84,7 @@ $stats = get_option('ajdg_spamblocker_stats');
 					<p><?php _e('Most, if not all, analytics platforms have a referral or incoming traffic overview. If this tab refers to which website your visitors came from, then you can expect to find referrer spam there.', 'analytics-spam-blocker'); ?></p>
 
 					<p><strong><?php _e('What happens to reported domains?', 'analytics-spam-blocker'); ?></strong><br />
-        			<?php _e('Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker every 24 hours.', 'analytics-spam-blocker'); ?></p>
+        			<?php _e('Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker in the next update.', 'analytics-spam-blocker'); ?></p>
 				</div>
 			</div>
 
@@ -143,14 +143,6 @@ $stats = get_option('ajdg_spamblocker_stats');
 							</td>
 						</tr>
 					</table>
-
-					<p><strong><?php _e('Updates', 'analytics-spam-blocker'); ?></strong></p>
-					<?php
-					$update_server = get_option("ajdg_spamblocker_updates", "Y");
-					$update_server = ($update_server == 'Y') ? __('active', 'analytics-spam-blocker') : __('not active', 'analytics-spam-blocker');
-					?>
-					<p><?php _e('Plugin updates via AJdG.Solutions:', 'analytics-spam-blocker'); ?> <a href="tools.php?page=analytics-spam-blocker&action=update-server" title="Click to disable"><?php echo $update_server; ?></a>.<br />
-					<em><?php _e('Analytics Spam Blocker by default gets updates from AJdG Solutions. Alternatively you can switch to the WordPress servers.', 'analytics-spam-blocker'); ?></em></p>
 				</div>
 			</div>
 

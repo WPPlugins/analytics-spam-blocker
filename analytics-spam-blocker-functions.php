@@ -67,7 +67,7 @@ function asb_deactivate() {
 	delete_option('ajdg_spamblocker_hide_review');
 	delete_option('ajdg_spamblocker_hide_birthday');
 	delete_option('ajdg_spamblocker_updates');
-	delete_option('ajdg_activate_analytics-spam-blocker'); // Must match slug
+	delete_option('ajdg_activate_analytics-spam-blocker'); // Obsolete
 
 	wp_clear_scheduled_hook('ajdg_api_stats_update');
 
