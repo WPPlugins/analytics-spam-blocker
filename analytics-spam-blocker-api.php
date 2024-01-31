@@ -77,7 +77,7 @@ function asb_api_response($report = false) {
 	$plugin_version = $plugins['analytics-spam-blocker/analytics-spam-blocker.php']['Version'];
 
 	$user_instance = get_option('ajdg_spamblocker_user');
-	$request = array('slug' => "analytics-spam-blocker", 'instance' => (!empty($user_instance)) ? $user_instance : 'register',  'platform' => get_option('siteurl'), 'report' => $report, 'et' => microtime(true));
+	$request = array('slug' => 'analytics-spam-blocker', 'instance' => (!empty($user_instance)) ? $user_instance : 'register',  'platform' => get_option('siteurl'), 'report' => $report, 'et' => microtime(true));
 	$args = array('headers' => array('Accept' => 'multipart/form-data'), 'body' => array('r' => serialize($request)), 'user-agent' => 'Analytics Spam Blocker/'.$plugin_version.';', 'sslverify' => false, 'timeout' => 5);
 
 	$response = wp_remote_post('https://ajdg.solutions/api/spam-blocker/3/', $args);
