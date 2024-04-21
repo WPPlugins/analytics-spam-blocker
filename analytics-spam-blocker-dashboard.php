@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2023 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2024 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
@@ -24,7 +24,7 @@ $stats = get_option('ajdg_spamblocker_stats');
 					<form name="report" id="post" method="post" action="tools.php?page=analytics-spam-blocker">
 						<?php wp_nonce_field('asb_nonce_report','asb_nonce_report'); ?>
 
-						<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please add any domains that you think are referral spam domains via this form. Adding a domain also sends a report to AJdG Solutions so others can benefit of your discovery. This will make Analytics Spam Blocker more effective with every update. When a domain gets reported a few times by different users it will be included in the stadard blocklist in the next update. Reports are an automated system.', 'analytics-spam-blocker'); ?></p>
+						<p><img src="<?php echo plugins_url('/images/icon-report.png', __FILE__); ?>" class="alignleft report-icon" /><?php _e('Please add any domains that you think are referral spam domains via this form. Adding a domain also sends a report to AJdG Solutions so others can benefit of your discovery. This will make Analytics Spam Blocker more effective with every update. When a domain gets reported a few times by different users it will be included in the standard blocklist in the next update. Reports are an automated system.', 'analytics-spam-blocker'); ?></p>
 
 						<p><label for="asb_report_domain"><strong><?php _e('Referral spam domain:', 'analytics-spam-blocker'); ?></strong><br /><input tabindex="1" name="asb_report_domain" type="text" class="search-input" style="width:100%;" value="" autocomplete="off" /><br /><em><?php _e('One domain at a time. Eg: example.com or abc.example.com.', 'analytics-spam-blocker'); ?></em></label></p>
 
@@ -55,41 +55,6 @@ $stats = get_option('ajdg_spamblocker_stats');
 					</form>
 				</div>
 			</div>
-
-			<div class="ajdg-postbox">
-				<h2 class="ajdg-postbox-title"><?php _e('Stats', 'analytics-spam-blocker'); ?></h2>
-				<div id="stats" class="ajdg-postbox-content">
-					<table width="100%">
-						<tr>
-							<td width="50%"><strong><?php _e('Reported Domains', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reported_sites']; ?></div></strong></td>
-							<td><strong><?php _e('All Reports', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reports_submitted']; ?></div></strong></td>
-						</tr>
-						<tr>
-							<td><strong><?php _e('You Reported', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reports_user']; ?></div></strong></td>
-							<td><strong><?php _e('Domains in your blocklist', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $blocklist['domain_count']; ?></div></strong></td>
-					</table>
-				</div>
-			</div>
-
-			<div class="ajdg-postbox">
-				<h2 class="ajdg-postbox-title"><?php _e('Spotting referrer spam in your analytics', 'analytics-spam-blocker'); ?></h2>
-				<div id="stats" class="ajdg-postbox-content">
-					<p><?php _e('Referrer spam, also called refferal spam, is usually easily spotted in Google Analytics and Matomo Analytics. Often these domains have stupid names with common words or numbers in them designed to make you curious why anyone would visit you from that site.', 'analytics-spam-blocker'); ?></p>
-
-					<p><?php _e('For example domains such as: 1-best-seo.com or autoseo-expert.com or simple-share-buttons.com. These names are designed to make you lure you to visit the website.', 'analytics-spam-blocker'); ?></p>
-
-					<p><strong><?php _e('Finding referrer spam:', 'analytics-spam-blocker'); ?></strong><br />
-					<?php _e('In Matomo navigate to Acquisition -> Websites', 'analytics-spam-blocker'); ?><br />
-					<?php _e('In Google Analytics navigate to Acquisition -> All Traffic -> Referrals', 'analytics-spam-blocker'); ?></p>
-					<p><?php _e('Most, if not all, analytics platforms have a referral or incoming traffic overview. If this tab refers to which website your visitors came from, then you can expect to find referrer spam there.', 'analytics-spam-blocker'); ?></p>
-
-					<p><strong><?php _e('What happens to reported domains?', 'analytics-spam-blocker'); ?></strong><br />
-        			<?php _e('Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker in the next update.', 'analytics-spam-blocker'); ?></p>
-				</div>
-			</div>
-
-		</div>
-		<div id="right-column" class="ajdg-postbox-container">
 
 			<div class="ajdg-postbox">
 				<h2 class="ajdg-postbox-title"><?php _e('Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h2>
@@ -138,11 +103,46 @@ $stats = get_option('ajdg_spamblocker_stats');
 									<div class="sub_title"><?php _e('WordPress and ClassicPress', 'analytics-spam-blocker'); ?></div>
 									<div class="cta"><a role="button" class="cta_button" href="https://ajdg.solutions/plugins/?mtm_campaign=spamblocker" target="_blank">View now</a></div>
 									<hr>
-									<div class="description"><?php _e('Plugins for WordPres, ClassicPress, WooCommerce, Classic Commerce and bbPress.', 'analytics-spam-blocker'); ?></div>
+									<div class="description"><?php _e('Plugins for WordPress, ClassicPress, WooCommerce and more!', 'analytics-spam-blocker'); ?></div>
 								</div>
 							</td>
 						</tr>
 					</table>
+				</div>
+			</div>
+
+		</div>
+		<div id="right-column" class="ajdg-postbox-container">
+
+			<div class="ajdg-postbox">
+				<h2 class="ajdg-postbox-title"><?php _e('Stats', 'analytics-spam-blocker'); ?></h2>
+				<div id="stats" class="ajdg-postbox-content">
+					<table width="100%">
+						<tr>
+							<td width="50%"><strong><?php _e('Reported Domains', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reported_sites']; ?></div></strong></td>
+							<td><strong><?php _e('All Reports', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reports_submitted']; ?></div></strong></td>
+						</tr>
+						<tr>
+							<td><strong><?php _e('You Reported', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $stats['reports_user']; ?></div></strong></td>
+							<td><strong><?php _e('Domains in your blocklist', 'analytics-spam-blocker'); ?><br /><div class="content_large"><?php echo $blocklist['domain_count']; ?></div></strong></td>
+					</table>
+				</div>
+			</div>
+
+			<div class="ajdg-postbox">
+				<h2 class="ajdg-postbox-title"><?php _e('Spotting referrer spam in your analytics', 'analytics-spam-blocker'); ?></h2>
+				<div id="stats" class="ajdg-postbox-content">
+					<p><?php _e('Referrer spam, also called refferal spam, is usually easily spotted in Google Analytics and Matomo Analytics. Often these domains have stupid names with common words or numbers in them designed to make you curious why anyone would visit you from that site.', 'analytics-spam-blocker'); ?></p>
+
+					<p><?php _e('For example domains such as: 1-best-seo.com or autoseo-expert.com or simple-share-buttons.com. These names are designed to make you lure you to visit the website.', 'analytics-spam-blocker'); ?></p>
+
+					<p><strong><?php _e('Finding referrer spam:', 'analytics-spam-blocker'); ?></strong><br />
+					<?php _e('In Matomo navigate to Acquisition -> Websites', 'analytics-spam-blocker'); ?><br />
+					<?php _e('In Google Analytics navigate to Acquisition -> All Traffic -> Referrals', 'analytics-spam-blocker'); ?></p>
+					<p><?php _e('Most, if not all, analytics platforms have a referral or incoming traffic overview. If this tab refers to which website your visitors came from, then you can expect to find referrer spam there.', 'analytics-spam-blocker'); ?></p>
+
+					<p><strong><?php _e('What happens to reported domains?', 'analytics-spam-blocker'); ?></strong><br />
+        			<?php _e('Analytics Spam Blocker has a unique system to report referral spam straight from your dashboard. This makes it really easy to report and get rid of referral spam domains. Simply enter the domain name, indicate how sure you are of the domain being spam and click report. After a few people report the domain it will be distributed to all users of Analytics Spam Blocker in the next update.', 'analytics-spam-blocker'); ?></p>
 				</div>
 			</div>
 

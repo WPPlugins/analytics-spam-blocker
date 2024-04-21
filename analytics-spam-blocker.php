@@ -7,13 +7,13 @@ Author URI: https://www.arnan.me/?mtm_campaign=spamblocker
 Description: Stop referrer spam from affecting your website analytics. Easily create a local blocklist and report new domains to stay on top of the issue.
 Text Domain: analytics-spam-blocker
 Domain Path: /languages/
-Version: 3.1.2
+Version: 3.2
 License: GPLv3
 */
 
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2023 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2024 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any

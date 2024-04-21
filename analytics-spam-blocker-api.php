@@ -1,7 +1,7 @@
 <?php
 /* ------------------------------------------------------------------------------------
 *  COPYRIGHT NOTICE
-*  Copyright 2016-2023 Arnan de Gans. All Rights Reserved.
+*  Copyright 2016-2024 Arnan de Gans. All Rights Reserved.
 
 *  COPYRIGHT NOTICES AND ALL THE COMMENTS SHOULD REMAIN INTACT.
 *  By using this code you agree to indemnify Arnan de Gans from any
@@ -11,19 +11,23 @@
 defined('ABSPATH') or die();
 
 /*-------------------------------------------------------------
- Name:      AJdG Solutions API Library
+ Name: AJdG Solutions SpamBlocker API Library
 ---------------------------------------------------------------
  Changelog:
 ---------------------------------------------------------------
- Mar 18, 2022 - 3.0
+ April 21, 2024
+ * Updated useragent to match API3 requirements
+ * Updated API requests
+ 
+ March 18, 2022
  * Now uses API3
  
- Dec/12/2018 - 2.0
+ December 12, 2018
  * Better security
  * Faster responses
  * Stats sharing
  
- Oct/25/2016 - 1.0
+ October 25, 2016
  * Initial version
 -------------------------------------------------------------*/
 
@@ -77,9 +81,11 @@ function asb_api_response($report = false) {
 	$plugin_version = $plugins['analytics-spam-blocker/analytics-spam-blocker.php']['Version'];
 
 	$user_instance = get_option('ajdg_spamblocker_user');
-	$request = array('slug' => 'analytics-spam-blocker', 'instance' => (!empty($user_instance)) ? $user_instance : 'register',  'platform' => get_option('siteurl'), 'report' => $report, 'et' => microtime(true));
-	$args = array('headers' => array('Accept' => 'multipart/form-data'), 'body' => array('r' => serialize($request)), 'user-agent' => 'Analytics Spam Blocker/'.$plugin_version.';', 'sslverify' => false, 'timeout' => 5);
+	$user_instance = (!empty($user_instance)) ? $user_instance : md5(strtolower('analytics-spam-blocker'.get_option('siteurl'))); // Support pre-3.2 setups
 
+	$request = array('slug' => 'analytics-spam-blocker', 'instance' => $user_instance, 'platform' => get_option('siteurl'), 'report' => $report);
+
+	$args = array('headers' => array('Accept' => 'multipart/form-data'), 'body' => array('r' => serialize($request)), 'user-agent' => 'analytics-spam-blocker/'.$plugin_version.';', 'sslverify' => false, 'timeout' => 5);
 	$response = wp_remote_post('https://ajdg.solutions/api/spam-blocker/3/', $args);
 
     if(!is_wp_error($response)) {

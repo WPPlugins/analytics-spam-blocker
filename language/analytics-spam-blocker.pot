@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Analytics Spam Blocker\n"
-"POT-Creation-Date: 2023-02-05 17:01-0700\n"
+"POT-Creation-Date: 2024-04-21 01:10-0600\n"
 "PO-Revision-Date: 2023-01-02 19:56-0700\n"
 "Last-Translator: Arnan de Gans <support@ajdg.solutions>\n"
 "Language-Team: Arnan de Gans <support@ajdg.solutions>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: analytics-spam-blocker.php\n"
@@ -31,7 +31,7 @@ msgid ""
 "form. Adding a domain also sends a report to AJdG Solutions so others can "
 "benefit of your discovery. This will make Analytics Spam Blocker more "
 "effective with every update. When a domain gets reported a few times by "
-"different users it will be included in the stadard blocklist in the next "
+"different users it will be included in the standard blocklist in the next "
 "update. Reports are an automated system."
 msgstr ""
 
@@ -95,31 +95,102 @@ msgid ""
 "report will be taken into consideration!"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:60
-msgid "Stats"
+#. Plugin Name of the plugin/theme
+#: analytics-spam-blocker-dashboard.php:60 analytics-spam-blocker.php:61
+#: analytics-spam-blocker.php:80
+msgid "Analytics Spam Blocker"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:63
+msgid "Get help with Analytics Spam Blocker"
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:64
-msgid "Reported Domains"
+msgid ""
+"If you have any questions about using Analytics Spam Blocker please post it "
+"on the support forum. The quickest way is on the AJdG Solutions forum. "
+"Always happy to help!"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:65
-msgid "All Reports"
+#: analytics-spam-blocker-dashboard.php:66
+msgid "AJdG Solutions support forum"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:66
+msgid "Forum on wordpress.org"
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:68
-msgid "You Reported"
+msgid "Support Analytics Spam Blocker"
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:69
+msgid ""
+"Consider writing a review or making a donation if you like the plugin or if "
+"you find the plugin useful. Thanks for your support!"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:71
+msgid "Support me with a token of thanks"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:71
+msgid "Gift a token of thanks"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:71
+msgid "Write review on wordpress.org"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:86
+msgid ""
+"Run successful advertisement campaigns on your WordPress website within "
+"minutes."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:96
+msgid ""
+"Get a checkup for your website and all the latest updates for WordPress and "
+"plugins."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:102
+msgid "All my plugins"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:103
+msgid "WordPress and ClassicPress"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:106
+msgid "Plugins for WordPress, ClassicPress, WooCommerce and more!"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:118
+msgid "Stats"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:122
+msgid "Reported Domains"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:123
+msgid "All Reports"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:126
+msgid "You Reported"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:127
 msgid "Domains in your blocklist"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:75
+#: analytics-spam-blocker-dashboard.php:133
 msgid "Spotting referrer spam in your analytics"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:77
+#: analytics-spam-blocker-dashboard.php:135
 msgid ""
 "Referrer spam, also called refferal spam, is usually easily spotted in "
 "Google Analytics and Matomo Analytics. Often these domains have stupid names "
@@ -127,37 +198,37 @@ msgid ""
 "would visit you from that site."
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:79
+#: analytics-spam-blocker-dashboard.php:137
 msgid ""
 "For example domains such as: 1-best-seo.com or autoseo-expert.com or simple-"
 "share-buttons.com. These names are designed to make you lure you to visit "
 "the website."
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:81
+#: analytics-spam-blocker-dashboard.php:139
 msgid "Finding referrer spam:"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:82
+#: analytics-spam-blocker-dashboard.php:140
 msgid "In Matomo navigate to Acquisition -> Websites"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:83
+#: analytics-spam-blocker-dashboard.php:141
 msgid "In Google Analytics navigate to Acquisition -> All Traffic -> Referrals"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:84
+#: analytics-spam-blocker-dashboard.php:142
 msgid ""
 "Most, if not all, analytics platforms have a referral or incoming traffic "
 "overview. If this tab refers to which website your visitors came from, then "
 "you can expect to find referrer spam there."
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:86
+#: analytics-spam-blocker-dashboard.php:144
 msgid "What happens to reported domains?"
 msgstr ""
 
-#: analytics-spam-blocker-dashboard.php:87
+#: analytics-spam-blocker-dashboard.php:145
 msgid ""
 "Analytics Spam Blocker has a unique system to report referral spam straight "
 "from your dashboard. This makes it really easy to report and get rid of "
@@ -165,79 +236,6 @@ msgid ""
 "are of the domain being spam and click report. After a few people report the "
 "domain it will be distributed to all users of Analytics Spam Blocker in the "
 "next update."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-#: analytics-spam-blocker-dashboard.php:95 analytics-spam-blocker.php:61
-#: analytics-spam-blocker.php:80
-msgid "Analytics Spam Blocker"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:98
-msgid "Get help with Analytics Spam Blocker"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:99
-msgid ""
-"If you have any questions about using Analytics Spam Blocker please post it "
-"on the support forum. The quickest way is on the AJdG Solutions forum. "
-"Always happy to help!"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:101
-msgid "AJdG Solutions support forum"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:101
-msgid "Forum on wordpress.org"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:103
-msgid "Support Analytics Spam Blocker"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:104
-msgid ""
-"Consider writing a review or making a donation if you like the plugin or if "
-"you find the plugin useful. Thanks for your support!"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:106
-msgid "Support me with a token of thanks"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:106
-msgid "Gift a token of thanks"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:106
-msgid "Write review on wordpress.org"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:121
-msgid ""
-"Run successful advertisement campaigns on your WordPress website within "
-"minutes."
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:131
-msgid ""
-"Get a checkup for your website and all the latest updates for WordPress and "
-"plugins."
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:137
-msgid "All my plugins"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:138
-msgid "WordPress and ClassicPress"
-msgstr ""
-
-#: analytics-spam-blocker-dashboard.php:141
-msgid ""
-"Plugins for WordPres, ClassicPress, WooCommerce, Classic Commerce and "
-"bbPress."
 msgstr ""
 
 #: analytics-spam-blocker-dashboard.php:150
