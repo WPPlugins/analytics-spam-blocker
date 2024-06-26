@@ -1,13 +1,13 @@
 <?php
 /*
 Plugin Name: Analytics Spam Blocker
-Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?mtm_campaign=spamblocker
+Plugin URI: https://ajdg.solutions/product/analytics-spam-blocker/?mtm_campaign=ajdg_spamblocker
 Author: Arnan de Gans
-Author URI: https://www.arnan.me/?mtm_campaign=spamblocker
+Author URI: https://www.arnan.me/?mtm_campaign=ajdg_spamblocker
 Description: Stop referrer spam from affecting your website analytics. Easily create a local blocklist and report new domains to stay on top of the issue.
 Text Domain: analytics-spam-blocker
 Domain Path: /languages/
-Version: 3.2
+Version: 4.0
 License: GPLv3
 */
 
@@ -22,39 +22,32 @@ License: GPLv3
 
 defined('ABSPATH') or die();
 
-/*--- Version ---------------------------------------*/
-define("ASB_DATABASE", 1);
-/*-----------------------------------------------------------*/
-
 /*--- Load Files --------------------------------------------*/
 $plugin_folder = plugin_dir_path(__FILE__);
 require_once($plugin_folder.'/analytics-spam-blocker-functions.php');
-require_once($plugin_folder.'/analytics-spam-blocker-api.php');
 /*-----------------------------------------------------------*/
 
 /*--- Core --------------------------------------------------*/
-register_activation_hook(__FILE__, 'asb_activate');
-register_deactivation_hook(__FILE__, 'asb_deactivate');
-add_action('ajdg_api_stats_update', 'ajdg_api_stats_update');
+register_activation_hook(__FILE__, 'spamblocker_activate');
+register_deactivation_hook(__FILE__, 'spamblocker_deactivate');
 load_plugin_textdomain('analytics-spam-blocker', false, 'analytics-spam-blocker/language');
 /*-----------------------------------------------------------*/
 
 /*--- Back end ----------------------------------------------*/
 if(is_admin()) {
-	asb_check_config();
+	spamblocker_check_config();
 	/*--- Dashboard ---------------------------------------------*/
 	add_action('admin_menu', 'spamblocker_dashboard_menu');
-	add_action("admin_enqueue_scripts", 'spamblocker_dashboard_scripts');
 	add_action("admin_print_styles", 'spamblocker_dashboard_styles');
 	add_action('admin_notices', 'spamblocker_notifications_dashboard');
-	add_filter('plugin_action_links_' . plugin_basename( __FILE__ ), 'asb_action_links');
+	add_filter('plugin_action_links_' . plugin_basename( __FILE__ ), 'spamblocker_action_links');
 	/*--- Actions -----------------------------------------------*/
-	if(isset($_POST['asb_report_submit'])) add_action('init', 'asb_report_submit');
+	if(isset($_POST['spamblocker_report_submit'])) add_action('init', 'spamblocker_report_submit');
 }
 /*-----------------------------------------------------------*/
 
 /*-------------------------------------------------------------
- Name:      asb_dashboard_menu
+ Name:      spamblocker_dashboard_menu
  Purpose:   Add pages to admin menus
 -------------------------------------------------------------*/
 function spamblocker_dashboard_menu() {
@@ -62,7 +55,7 @@ function spamblocker_dashboard_menu() {
 }
 
 /*-------------------------------------------------------------
- Name:      asb_info
+ Name:      spamblocker_info
  Purpose:   Admin general info page
 -------------------------------------------------------------*/
 function spamblocker_dashboard() {
@@ -71,16 +64,13 @@ function spamblocker_dashboard() {
 	$action = (isset($_GET['action'])) ? esc_attr($_GET['action']) : '';
 
 	$current_user = wp_get_current_user();
-
-	if($action == 'update-db') asb_check_upgrade();
-	if($action == 'update-server') asb_updates();
 	?>
 
 	<div class="wrap">
 		<h1><?php _e('Analytics Spam Blocker', 'analytics-spam-blocker'); ?></h1>
 
 		<?php
-		if($status > 0) asb_status($status);
+		if($status > 0) spamblocker_status($status);
 		include("analytics-spam-blocker-dashboard.php");
 		?>
 
