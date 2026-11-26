@@ -1,0 +1,305 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Analytics Spam Blocker\n"
+"POT-Creation-Date: 2025-12-19 00:43-0700\n"
+"PO-Revision-Date: 2023-01-02 19:56-0700\n"
+"Last-Translator: Arnan de Gans <support@ajdg.solutions>\n"
+"Language-Team: Arnan de Gans <support@ajdg.solutions>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: analytics-spam-blocker.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: analytics-spam-blocker-dashboard.php:22
+msgid "Add a Domain"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:27
+msgid ""
+"Please add any domains that you think are referral spam domains via this "
+"form. This is a list of domains you spot yourself. Supplemented to this a "
+"new list of known spam domains is downloaded every week and added to your "
+"list for the best protection. This list is also used in Analytics tools and "
+"is distributed from Github."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:29
+msgid "Referral spam domain:"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:29
+msgid "One domain at a time. Eg: example.com or abc.example.com."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:32
+msgid "Add domain to your custom blocklist"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+#: analytics-spam-blocker-dashboard.php:39 analytics-spam-blocker.php:66
+#: analytics-spam-blocker.php:82
+msgid "Analytics Spam Blocker"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:42
+msgid "Get help with Analytics Spam Blocker"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:43
+msgid ""
+"If you have any questions about using Analytics Spam Blocker please post it "
+"on the support forum. The quickest way is on the AJdG Solutions forum. "
+"Always happy to help!"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:45
+msgid "AJdG Solutions support forum"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:45
+msgid "Forum on wordpress.org"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:47
+msgid "Support Analytics Spam Blocker"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:48
+msgid ""
+"Consider writing a review or making a donation if you like the plugin or if "
+"you find the plugin useful. Thanks for your support!"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:50
+msgid "Support me with a token of thanks"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:50
+msgid "Gift a token of thanks"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:50
+msgid "Write review on wordpress.org"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:53
+msgid "Plugins and services"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:59
+msgid "AdRotate Professional"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:60
+msgid "WordPress Plugin"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:61
+msgid "Starting at"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:63
+msgid ""
+"Place any kind of advert including those from Google Adsense or affiliate "
+"links on your WordPress and ClassicPress website."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:69
+msgid "All my plugins"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:70
+msgid "WordPress and ClassicPress"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:71
+msgid "View now"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:73
+msgid ""
+"Excellent plugins for WordPres, ClassicPress, WooCommerce and bbPress. Most "
+"of them are completely FREE to use!"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:85
+msgid "Stats"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:89
+msgid "Domains in your custom blocklist"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:90
+msgid "Domains in the downloaded blocklist"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:94
+msgid "Updated:"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:101
+msgid "Spotting referrer spam in your analytics"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:103
+msgid ""
+"Referrer spam, also called refferal spam, is usually easily spotted in "
+"Google Analytics and Matomo Analytics. Often these domains have stupid names "
+"with common words or numbers in them designed to make you curious why anyone "
+"would visit you from that site."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:105
+msgid ""
+"For example domains such as: 1-best-seo.com or autoseo-expert.com or simple-"
+"share-buttons.com. These names are designed to make you lure you to visit "
+"the website."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:107
+msgid "Finding referrer spam:"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:108
+msgid "In Matomo navigate to Acquisition -> Websites"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:109
+msgid "In Google Analytics navigate to Acquisition -> All Traffic -> Referrals"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:110
+msgid ""
+"Most, if not all, analytics platforms have a referral or incoming traffic "
+"overview. If this tab refers to which website your visitors came from, then "
+"you can expect to find referrer spam there."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:112
+msgid "What happens to blocked domains?"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:113
+msgid ""
+"Analytics Spam Blocker has a simple to use system to block referral spam "
+"straight from your dashboard. Enter the domain name click the Add button to "
+"add the domain to your custom blocklist. This list is stored in the database "
+"for reference, but the real work happens in your .htaccess file. This is a "
+"server configuration file that, among other things, can control who or what "
+"accesses your website."
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:118
+msgid "News & Updates"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:120
+msgid "Subscribe via RSS feed"
+msgstr ""
+
+#: analytics-spam-blocker-dashboard.php:120
+msgid "No account required!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:66
+msgid "Your .htaccess file is not writable!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:91
+msgid "Settings"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:92
+msgid "Support"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:93
+msgid "More plugins"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:331
+msgid "Success!!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:331
+msgid "The domain has been added to your custom block list."
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:337
+msgid "A referral domain name is required. Please try again."
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:341
+msgid "The domain you are trying to add is not valid. Please try again."
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:345
+msgid "The domain you are adding is already in the list."
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:349
+msgid "Unexpected error"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:360
+msgid "Oh no! Something went wrong!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:361
+msgid ""
+"WordPress was unable to verify the authenticity of the url you have clicked. "
+"Verify if the url used is valid or log in via your browser."
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:362
+msgid ""
+"If you have received the url you want to visit via email, you are being "
+"tricked!"
+msgstr ""
+
+#: analytics-spam-blocker-functions.php:363
+msgid "Contact support if the issue persists:"
+msgstr ""
+
+#: library/common.php:51
+msgid "RSS Error:"
+msgstr ""
+
+#: library/common.php:59
+msgid ""
+"An error has occurred, which probably means the feed is down. Try again "
+"later."
+msgstr ""
+
+#: library/common.php:80
+msgid "Untitled"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://ajdg.solutions/product/analytics-spam-blocker/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Stop referrer spam from affecting your website analytics. Easily create a "
+"local blocklist and report new domains to stay on top of the issue."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Arnan de Gans"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://www.arnan.me/"
+msgstr ""
